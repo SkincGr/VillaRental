@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.ExpensesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="this"
+    Title="Expenses">
+
+    <!-- Wrapper Grid -->
+    <Grid>
+        <!-- Main Content -->
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="20">
+                
+                <!-- Header with Year Picker -->
+                <Frame
+                    Padding="20"
+                    BackgroundColor="{StaticResource Primary}"
+                    CornerRadius="15"
+                    HasShadow="True">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                        <Label
+                            Grid.Row="0" Grid.Column="0"
+                            FontAttributes="Bold" FontSize="28"
+                            Text="💰 Expenses"
+                            TextColor="White" />
+                        
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Margin="43,12"
+                            FontSize="24"
+                            x:Name="TotalAmountLabel"
+                            FontAttributes="Bold"
+                             TextColor="Yellow" />
+   
+                        
+                        <Frame
+                            Grid.Row="0"
+                            Grid.RowSpan="2"
+                            Grid.Column="1"
+                            Padding="15,10"
+                            BackgroundColor="White"
+                            CornerRadius="10"
+                            HasShadow="False"
+                            VerticalOptions="Center">
+                            <Picker
+                                x:Name="YearPicker"
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                SelectedIndexChanged="OnYearChanged"
+                                TextColor="{StaticResource Primary}"
+                                TitleColor="#666" />
+                        </Frame>
+                    </Grid>
+                </Frame>
+
+                <!-- Category Summary Section -->
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="📊 Summary by Category" />
+                    
+                    <CollectionView
+                        x:Name="CategorySummaryCollectionView"
+                        SelectionMode="None">
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout
+                                Orientation="Vertical"
+                                Span="3"
+                                HorizontalItemSpacing="10"
+                                VerticalItemSpacing="10" />
+                        </CollectionView.ItemsLayout>
+                        
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame
+                                    Padding="15"
+                                    CornerRadius="12"
+                                    HasShadow="True"
+                                    BackgroundColor="{Binding Color}">
+                                    <VerticalStackLayout Spacing="8">
+                                        <Label
+                                            FontSize="22"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding Icon}" />
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="12"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding FormattedTotal}"
+                                            TextColor="Black" />                                        
+                                         <Label
+                                            FontAttributes="Bold"
+                                            FontSize="12"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding Category}"
+                                            TextColor="Black" />
+
+                                        <Label
+                                            FontSize="14"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding CountText}"
+                                            TextColor="Black"
+                                            Opacity="0.9" />
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Detailed Expenses Section -->
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="📝 Detailed Expenses" />
+                    
+                    <!-- Empty State -->
+                    <VerticalStackLayout
+                        x:Name="EmptyState"
+                        Padding="20"
+                        HorizontalOptions="Center"
+                        IsVisible="False"
+                        Spacing="10"
+                        VerticalOptions="Center">
+                        <Label
+                            FontSize="64"
+                            HorizontalOptions="Center"
+                            Text="📭" />
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalOptions="Center"
+                            Text="No expenses yet"
+                            TextColor="#666" />
+                        <Label
+                            FontSize="14"
+                            HorizontalOptions="Center"
+                            Text="Tap the + button to add your first expense"
+                            TextColor="#999" />
+                    </VerticalStackLayout>
+                    
+                    <!-- Expenses List -->
+                    <CollectionView
+                        x:Name="ExpensesCollectionView"
+                        SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame
+                                    Margin="0,0,0,10"
+                                    Padding="0"
+                                    BackgroundColor="White"
+                                    BorderColor="#E0E0E0"
+                                    CornerRadius="12"
+                                    HasShadow="True">
+                                    <Grid ColumnDefinitions="2.6*,*" RowDefinitions="*,*,*"  RowSpacing="5"  Padding="15">
+
+
+                                        <VerticalStackLayout
+                                            Margin="4,0"
+                                            Spacing="4"
+                                            VerticalOptions="Center">
+
+                                            <Label
+                                                FontSize="16"
+                                                TextColor="Black">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="{Binding Category}" FontAttributes="Bold" />
+                                                        <Span Text=" • " FontAttributes="Bold" />
+                                                        <Span Text="{Binding FormattedDate}" FontAttributes="Bold" />
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                            
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="16"
+                                                Text="{Binding Description}"
+                                                TextColor="Gray" />
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="18"
+                                                Text="{Binding FormattedAmount}"
+                                                TextColor="{StaticResource Primary}" />
+                                        </VerticalStackLayout>
+
+                                        <!-- Action Buttons -->
+                                        
+                                        <HorizontalStackLayout  
+                                            Grid.Row ="0" Grid.Column="1" Grid.RowSpan="3"  
+                                            Spacing="1"   
+                                            VerticalOptions="End">
+                                            <Button
+                                                Text="✏️"
+                                                Clicked="OnEditExpense"
+                                                BackgroundColor="Transparent"
+                                                FontSize="20"
+                                                HeightRequest="50" WidthRequest="50" />
+                                            <Button
+                                                Text="🗑️"
+                                                Clicked="OnDeleteExpense"
+                                                BackgroundColor="Transparent"
+                                                FontSize="20"
+                                                HeightRequest="50" WidthRequest="50" />
+                                        </HorizontalStackLayout>
+                                         
+
+
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Floating Action Button -->
+        <Frame
+            Padding="0"
+            BackgroundColor="{StaticResource Primary}"
+            CornerRadius="30"
+            HasShadow="True"
+            HeightRequest="60"
+            HorizontalOptions="End"
+            VerticalOptions="End"
+            WidthRequest="60"
+            Margin="20">
+            <Frame.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnAddExpense" />
+            </Frame.GestureRecognizers>
+            <Label
+                FontSize="32"
+                HorizontalOptions="Center"
+                Text="➕"
+                TextColor="White"
+                VerticalOptions="Center" />
+        </Frame>
+
+        <!-- Add/Edit Expense Popup -->
+        <Grid
+            x:Name="ExpensePopup"
+            IsVisible="False">
+            <BoxView BackgroundColor="#90000000">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCloseExpensePopup" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+            
+            <Frame
+                Margin="20"
+                Padding="0"
+                BackgroundColor="White"
+                CornerRadius="16"
+                HasShadow="True"
+                HorizontalOptions="Center"
+                MaximumWidthRequest="500"
+                VerticalOptions="Center">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <!-- Header -->
+                    <Grid
+                        Grid.Row="0"
+                        Padding="20,15"
+                        BackgroundColor="{StaticResource Primary}"
+                        ColumnDefinitions="*,Auto">
+                        <Label
+                            x:Name="PopupTitle"
+                            Grid.Column="0"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            Text="Add Expense"
+                            TextColor="White"
+                            VerticalOptions="Center" />
+                        <Button
+                            Grid.Column="1"
+                            BackgroundColor="Transparent"
+                            Clicked="OnCloseExpensePopup"
+                            FontSize="20"
+                            HeightRequest="40"
+                            Text="✕"
+                            TextColor="White"
+                            WidthRequest="40" />
+                    </Grid>
+
+                    <!-- Content -->
+                    <ScrollView Grid.Row="1" MaximumHeightRequest="450">
+                        <VerticalStackLayout Padding="20" Spacing="15">
+                            <!-- Category -->
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                Text="Category *" />
+                            <Picker
+                                x:Name="PopupCategory"
+                                Title="Select category">
+                                <Picker.Items>
+                                    <x:String>Ρεύμα</x:String>
+                                    <x:String>Νερό</x:String>
+                                    <x:String>Καθαρισμός</x:String>
+                                    <x:String>Κήπος</x:String>
+                                    <x:String>Καθαριστήριο</x:String>
+                                    <x:String>Εξοπλισμός</x:String>
+                                    <x:String>Custom</x:String>
+                                </Picker.Items>
+                            </Picker>
+                            
+                            <!-- Custom Category (visible only if Custom is selected) -->
+                            <Entry
+                                x:Name="PopupCustomCategory"
+                                IsVisible="False"
+                                Placeholder="Enter custom category"
+                                ReturnType="Next" />
+
+                            <!-- Description -->
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                Text="Description *" />
+                            <Entry
+                                x:Name="PopupDescription"
+                                Placeholder="e.g., Monthly electricity bill"
+                                ReturnType="Next" />
+
+                            <!-- Date -->
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                Text="Date *" />
+                            <DatePicker
+                                x:Name="PopupDate"
+                                Format="dd MMM yyyy" />
+
+                            <!-- Amount -->
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                Text="Amount (€) *" />
+                            <Entry
+                                x:Name="PopupAmount"
+                                Keyboard="Numeric"
+                                Placeholder="0.00"
+                                ReturnType="Done" />
+                        </VerticalStackLayout>
+                    </ScrollView>
+
+                    <!-- Actions -->
+                    <Grid
+                        Grid.Row="2"
+                        Padding="20,15"
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="10">
+                        <Button
+                            Grid.Column="0"
+                            BackgroundColor="#9E9E9E"
+                            Clicked="OnCloseExpensePopup"
+                            CornerRadius="8"
+                            FontSize="16"
+                            HeightRequest="45"
+                            Text="Cancel"
+                            TextColor="White" />
+                        <Button
+                            Grid.Column="1"
+                            BackgroundColor="{StaticResource Primary}"
+                            Clicked="OnSaveExpense"
+                            CornerRadius="8"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            HeightRequest="45"
+                            Text="💾 Save"
+                            TextColor="White" />
+                    </Grid>
+                </Grid>
+            </Frame>
+        </Grid>
+    </Grid>
+</ContentPage>

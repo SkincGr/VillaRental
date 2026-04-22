@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.EmailReportPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="this"
+    Title="📧 Reservations Report">
+
+    <!-- Wrapper Grid -->
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="20">
+                <!-- Recipients Selection -->
+                <Frame
+                    Padding="15"
+                    BackgroundColor="#FFF3E0"
+                    CornerRadius="10">
+                    <VerticalStackLayout Spacing="15">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            Text="📋 Recipient Groups:" />
+
+      
+
+                        <CollectionView
+            x:Name="RecipientGroupsCollectionView"
+            SelectionMode="Multiple">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Frame
+                        Margin="0,5"
+                        Padding="10"
+                        BackgroundColor="White"
+                        BorderColor="#DDD"
+                        CornerRadius="5">
+                                        <Grid ColumnDefinitions="Auto,*,Auto">
+                                            <CheckBox
+                                Grid.Column="0"
+                                IsChecked="{Binding IsSelected}"
+                                CheckedChanged="OnRecipientGroupSelectionChanged" />
+                                            <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Text="{Binding GroupName}" />
+                                                <Label
+                                    FontSize="12"
+                                    Text="{Binding EmailAddresses}"
+                                    TextColor="#666" />
+                                            </VerticalStackLayout>
+                                            <Button
+                                Grid.Column="2"
+                                BackgroundColor="Transparent"
+                                Clicked="OnDeleteRecipientGroup"
+                                FontSize="18"
+                                Text="🗑️"
+                                WidthRequest="40" />
+                                        </Grid>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                        <Button
+            Clicked="OnAddRecipientGroup"
+            CornerRadius="8"
+            FontSize="14"
+            HeightRequest="40"
+            Text="➕ Add Recipient Group" />
+
+                        <Label
+            x:Name="TotalRecipientsLabel"
+            FontAttributes="Bold"
+            FontSize="12"
+            HorizontalOptions="Center"
+            Text="Total: 0 recipients"
+            TextColor="#666" />
+                    </VerticalStackLayout>
+                </Frame>
+
+
+
+
+
+
+
+                <!-- Date Range Selection -->
+                <Frame
+                   Padding="15,11,15,11"
+                    BackgroundColor="#E3F2FD"
+                    CornerRadius="10">
+                    <VerticalStackLayout Spacing="1 ">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            Text="📅 Include Reservations :" />
+                        
+                        <Grid ColumnDefinitions="60,*,55,*" ColumnSpacing="5">
+                            <Label Text="From :" FontSize="14" VerticalOptions="Center" />
+                            <DatePicker
+                                Grid.Column="1"
+                                x:Name="FromDatePicker"
+                                Format="dd MMM yyyy"
+                                HorizontalOptions="Center"
+                                DateSelected="OnDateRangeChanged" />
+
+
+
+                            <Label Text="To :" Grid.Column="2"  FontSize="14" VerticalOptions="Center"  />
+                                <DatePicker
+                                    Grid.Column="3" 
+                                    x:Name="ToDatePicker"
+                                    Format="dd MMM yyyy"
+                                    HorizontalOptions="Center"
+                                    DateSelected="OnDateRangeChanged" />
+                             
+                        </Grid>
+                        
+                        <Label
+                            x:Name="ReservationsCountLabel"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            HorizontalOptions="Start"
+                            Text="0 reservations found"
+                            TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+                </Frame>
+                
+                
+                
+                
+
+                <!-- Fields Selection -->
+                <Frame
+                    Padding="15"
+                    BackgroundColor="#E8F5E9"
+                    CornerRadius="10"
+                    >
+                    <VerticalStackLayout Spacing="15">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            Text="📝 Include Fields:" />
+                        
+                        <Grid ColumnDefinitions="*,*"        ColumnSpacing="10"  RowDefinitions="*,*,*,*"          RowSpacing="10">
+                            <!-- Row 0 -->
+                            <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="10">
+                                <CheckBox x:Name="CheckDates" IsChecked="True" />
+                                <Label Text="Dates" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            
+                            <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="10">
+                                <CheckBox x:Name="CheckCustomer" IsChecked="True" />
+                                <Label Text="Customer" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            
+                            <!-- Row 1 -->
+                            <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Spacing="10">
+                                <CheckBox x:Name="CheckPhone" IsChecked="True" />
+                                <Label Text="Phone" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            
+                            <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="10">
+                                <CheckBox x:Name="CheckEmail" IsChecked="True" />
+                                <Label Text="Email" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            
+                            <!-- Row 2 -->
+                            <HorizontalStackLayout Grid.Row="2" Grid.Column="0" Spacing="10">
+                                <CheckBox x:Name="CheckPlatform" IsChecked="True" />
+                                <Label Text="Platform" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            
+                            <HorizontalStackLayout Grid.Row="2" Grid.Column="1" Spacing="10">
+                                <CheckBox x:Name="CheckPrice" IsChecked="True" />
+                                <Label Text="Price" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            
+                            <!-- Row 3 -->
+                            <HorizontalStackLayout Grid.Row="3" Grid.Column="0" Spacing="10">
+                                <CheckBox x:Name="CheckGuests" IsChecked="True" />
+                                <Label Text="Guests" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            
+                            <HorizontalStackLayout Grid.Row="3" Grid.Column="1" Spacing="10">
+                                <CheckBox x:Name="CheckNights" IsChecked="True" />
+                                <Label Text="Nights" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                        
+                        <Button
+                            Clicked="OnSelectAllFields"
+                            CornerRadius="8"
+                            FontSize="12"
+                            HeightRequest="35"
+                            Text="✓ Select All" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                
+                <!-- Email Preview -->
+                <Frame
+                    Padding="15"
+                    BackgroundColor="#F3E5F5"
+                    CornerRadius="10">
+                    <VerticalStackLayout Spacing="15">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            Text="👁️ Email Preview:" />
+                        
+                        <Button
+                            Clicked="OnGeneratePreview"
+                            CornerRadius="8"
+                            FontSize="14"
+                            HeightRequest="40"
+                            Text="🔄 Generate Preview" />
+                        
+                        <ScrollView MaximumHeightRequest="300">
+                            <Label
+                                x:Name="PreviewLabel"
+                                FontFamily="Courier"
+                                FontSize="12"
+                                Text="Click 'Generate Preview' to see email content"
+                                TextColor="#666" />
+                        </ScrollView>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Send Button -->
+                <Button
+                    BackgroundColor="{StaticResource Primary}"
+                    Clicked="OnSendEmailClicked"
+                    CornerRadius="10"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HeightRequest="55"
+                    Text="📤 Send Email Report"
+                    TextColor="White" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Add Recipient Group Popup -->
+        <Grid
+            x:Name="RecipientGroupPopup"
+            IsVisible="False">
+            <BoxView BackgroundColor="#90000000">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCloseRecipientGroupPopup" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+            
+            <Frame
+                Margin="20"
+                Padding="0"
+                BackgroundColor="White"
+                CornerRadius="16"
+                HasShadow="True"
+                HorizontalOptions="Center"
+                MaximumWidthRequest="500"
+                VerticalOptions="Center">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <!-- Header -->
+                    <Grid
+                        Grid.Row="0"
+                        Padding="20,15"
+                        BackgroundColor="{StaticResource Primary}"
+                        ColumnDefinitions="*,Auto">
+                        <Label
+                            Grid.Column="0"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            Text="Add Recipient Group"
+                            TextColor="White"
+                            VerticalOptions="Center" />
+                        <Button
+                            Grid.Column="1"
+                            BackgroundColor="Transparent"
+                            Clicked="OnCloseRecipientGroupPopup"
+                            FontSize="20"
+                            HeightRequest="40"
+                            Text="✕"
+                            TextColor="White"
+                            WidthRequest="40" />
+                    </Grid>
+
+                    <!-- Content -->
+                    <ScrollView Grid.Row="1" MaximumHeightRequest="300">
+                        <VerticalStackLayout Padding="20" Spacing="15">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                Text="Group Name *" />
+                            <Entry
+                                x:Name="PopupGroupName"
+                                Placeholder="e.g., Partners, Managers, Team"
+                                ReturnType="Next" />
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                Text="Email Addresses *" />
+                            <Editor
+                                x:Name="PopupEmails"
+                                AutoSize="TextChanges"
+                                MinimumHeightRequest="100"
+                                Placeholder="Enter email addresses (one per line or comma-separated)&#x0a;example@email.com, another@email.com" />
+                            
+                            <Label
+                                FontSize="12"
+                                Text="💡 Tip: You can enter multiple emails separated by commas or newlines"
+                                TextColor="#999" />
+                        </VerticalStackLayout>
+                    </ScrollView>
+
+                    <!-- Actions -->
+                    <Grid
+                        Grid.Row="2"
+                        Padding="20,15"
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="10">
+                        <Button
+                            Grid.Column="0"
+                            BackgroundColor="#9E9E9E"
+                            Clicked="OnCloseRecipientGroupPopup"
+                            CornerRadius="8"
+                            FontSize="16"
+                            HeightRequest="45"
+                            Text="Cancel"
+                            TextColor="White" />
+                        <Button
+                            Grid.Column="1"
+                            BackgroundColor="{StaticResource Primary}"
+                            Clicked="OnSaveRecipientGroup"
+                            CornerRadius="8"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            HeightRequest="45"
+                            Text="💾 Save"
+                            TextColor="White" />
+                    </Grid>
+                </Grid>
+            </Frame>
+        </Grid>
+    </Grid>
+</ContentPage>

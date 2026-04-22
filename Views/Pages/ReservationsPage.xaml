@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.ReservationsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="this"
+    Title="Reservations">
+
+    <ContentPage.Resources>
+        <x:Double x:Key="BoxHeighht">30</x:Double>
+
+        <Style
+            x:Key="frmPopUp"
+            CanCascade="True"
+            TargetType="Frame">
+            <Setter Property="Padding" Value="15" />
+            <Setter Property="BackgroundColor" Value="#F3E5F5" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="HasShadow" Value="False" />
+        </Style>
+
+        <Style
+            x:Key="lblPopUpTitle"
+            CanCascade="True"
+            TargetType="Label">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#E65100" />
+        </Style>
+
+        <Style
+            x:Key="lblPopUpInfo"
+            CanCascade="True"
+            TargetType="Label">
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="TextColor" Value="#212121" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!--  ═══════════════════════════════════════════════════════  -->
+        <!--  Filter Bar (Year / Month / Search / Hide Cancelled)  -->
+        <!--  ═══════════════════════════════════════════════════════  -->
+        <Frame
+            Grid.Row="0"
+            Margin="10,10,10,4"
+            Padding="12"
+            BackgroundColor="#E3F2FD"
+            BorderColor="#2196F3"
+            CornerRadius="8"
+            HasShadow="False">
+
+            <Grid
+                ColumnDefinitions="35,45,49,60,Auto,Auto"
+                ColumnSpacing="8"
+                RowDefinitions="Auto,Auto"
+                RowSpacing="8">
+
+                <!--  Year label  -->
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    FontSize="15"
+                    Text="Year"
+                    TextColor="#1976D2"
+                    VerticalOptions="Center" />
+
+                <!--  Year entry  -->
+
+                <Entry
+                    x:Name="YearEntry"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    BackgroundColor="#E3F2FD"
+                    FontSize="14"
+                    HeightRequest="38"
+                    HorizontalTextAlignment="Start"
+                    Keyboard="Numeric"
+                    MaxLength="4"
+                    Placeholder="Year" />
+
+                <!--  Month label  -->
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    FontSize="15"
+                    Text="Month"
+                    TextColor="#1976D2"
+                    VerticalOptions="Center" />
+
+                <!--  Month entry  -->
+                <Entry
+                    x:Name="MonthEntry"
+                    Grid.Row="0"
+                    Grid.Column="3"
+                    BackgroundColor="#E3F2FD"
+                    FontSize="14"
+                    HeightRequest="38"
+                    HorizontalTextAlignment="Start"
+                    Keyboard="Numeric"
+                    MaxLength="2"
+                    Placeholder="1-12" />
+
+                <!--  Search button  -->
+                <Button
+                    Grid.Row="0"
+                    Grid.Column="4"
+                    BackgroundColor=" Cyan"
+                    Clicked="OnSearchClicked"
+                    HeightRequest="34"
+                    HorizontalOptions="End"
+                    Text="🔍"
+                    TextColor="White"
+                    WidthRequest="52" />
+
+                <!--  Clear filter button  -->
+                <Button
+                    Grid.Row="0"
+                    Grid.Column="5"
+                    Padding="5,0"
+                    BackgroundColor="{StaticResource Primary}"
+                    Clicked="OnClearFilterClicked"
+                    FontSize="13"
+                    HeightRequest="34"
+                    Text="✖ Clear"
+                    TextColor="#D32F2F"
+                    WidthRequest="52" />
+
+
+
+                <!--  Row 1: Messages + Clear + Hide Cancelled toggle  -->
+                <Label
+                    x:Name="Messages"
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="4"
+                    FontSize="13"
+                    Text=""
+                    TextColor="#1976D2"
+                    VerticalOptions="Center" />
+
+                <!--  ✨ Hide Cancelled toggle button  -->
+                <Button
+                    x:Name="BtnHideCancelled"
+                    Grid.Row="1"
+                    Grid.Column="4"
+                    Grid.ColumnSpan="2"
+                    Padding="6,0"
+                    BackgroundColor="#9E9E9E"
+                    Clicked="OnToggleHideCancelled"
+                    CornerRadius="6"
+                    FontSize="12"
+                    HeightRequest="34"
+                    Text="🚫 Hide Cancelled"
+                    TextColor="White" />
+
+
+            </Grid>
+        </Frame>
+
+        <!--  ═══════════════════════════════════════════════════════  -->
+        <!--  Reservations List  -->
+        <!--  ═══════════════════════════════════════════════════════  -->
+        <RefreshView
+            x:Name="RefreshView"
+            Grid.Row="2"
+            Refreshing="OnRefreshing">
+            <CollectionView
+                x:Name="ReservationsCollectionView"
+                SelectionChanged="OnReservationSelected"
+                SelectionMode="Single">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout
+                        Padding="20"
+                        HorizontalOptions="Center"
+                        Spacing="10"
+                        VerticalOptions="Center">
+                        <Label
+                            FontSize="48"
+                            HorizontalOptions="Center"
+                            Text="📅" />
+                        <Label
+                            FontSize="16"
+                            HorizontalOptions="Center"
+                            Text="Δεν βρέθηκαν κρατήσεις"
+                            TextColor="Gray" />
+                        <Label
+                            FontSize="12"
+                            HorizontalOptions="Center"
+                            Text="Δοκιμάστε διαφορετικό έτος/μήνα"
+                            TextColor="Gray" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem
+                                        BackgroundColor="Red"
+                                        Invoked="OnDeleteReservation"
+                                        Text="Διαγραφή" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <!--  ✨ Card frame - dims slightly when cancelled  -->
+                            <Frame
+                                Margin="5"
+                                Padding="15"
+                                BackgroundColor="White"
+                                CornerRadius="10"
+                                HasShadow="True">
+
+                                <!--  DataTrigger: grey out the whole card when cancelled  -->
+                                <Frame.Triggers>
+                                    <DataTrigger
+                                        Binding="{Binding Canceled}"
+                                        TargetType="Frame"
+                                        Value="True">
+                                        <Setter Property="BackgroundColor" Value="#FFF3F3" />
+                                        <Setter Property="Opacity" Value="0.85" />
+                                    </DataTrigger>
+                                </Frame.Triggers>
+
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+
+                                    <!--  Month/Year Badge  -->
+                                    <Frame
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Padding="8,4"
+                                        BackgroundColor="{StaticResource Primary}"
+                                        CornerRadius="5"
+                                        HasShadow="False">
+                                        <Frame.Triggers>
+                                            <DataTrigger
+                                                Binding="{Binding Canceled}"
+                                                TargetType="Frame"
+                                                Value="True">
+                                                <Setter Property="BackgroundColor" Value="#B0BEC5" />
+                                            </DataTrigger>
+                                        </Frame.Triggers>
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="12"
+                                            Text="{Binding MonthYearStr}"
+                                            TextColor="White" />
+                                    </Frame>
+
+                                    <!--  ✨ Customer Name - red + strikethrough when cancelled  -->
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontSize="18"
+                                        Text="{Binding DisplayCustomerName}"
+                                        TextColor="{StaticResource Primary}">
+                                        <Label.Triggers>
+                                            <DataTrigger
+                                                Binding="{Binding Canceled}"
+                                                TargetType="Label"
+                                                Value="True">
+                                                <Setter Property="TextColor" Value="#D32F2F" />
+                                                <Setter Property="TextDecorations" Value="Strikethrough" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+
+                                    <!--  ✨ CANCELLED badge - only visible when cancelled  -->
+                                    <Frame
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        Margin="0,2,0,4"
+                                        Padding="6,2"
+                                        BackgroundColor="#FFCDD2"
+                                        BorderColor="#D32F2F"
+                                        CornerRadius="4"
+                                        HasShadow="False"
+                                        HorizontalOptions="Start"
+                                        IsVisible="{Binding Canceled}">
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="11"
+                                            Text="🚫 ΑΚΥΡΩΘΗΚΕ"
+                                            TextColor="#C62828" />
+                                    </Frame>
+
+                                    <!--  Date Range  -->
+                                    <Label
+                                        Grid.Row="2"
+                                        Grid.ColumnSpan="2"
+                                        Margin="0,4,0,0"
+                                        FontAttributes="Italic"
+                                        FontSize="14"
+                                        Text="{Binding DateRangeWithDays}" />
+
+                                    <!--  Platform, Info & Net Profit  -->
+                                    <Grid
+                                        Grid.Row="3"
+                                        Grid.ColumnSpan="2"
+                                        Margin="0,5,0,0"
+                                        ColumnDefinitions="*,Auto">
+                                        <Label
+                                            Grid.Column="0"
+                                            FontSize="12"
+                                            Text="{Binding DetailInfo}"
+                                            TextColor="Gray" />
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontSize="16"
+                                            Text="{Binding NetProfit, StringFormat='{0:C}'}"
+                                            TextColor="Green">
+                                            <Label.Triggers>
+                                                <DataTrigger
+                                                    Binding="{Binding Canceled}"
+                                                    TargetType="Label"
+                                                    Value="True">
+                                                    <Setter Property="TextColor" Value="#B0BEC5" />
+                                                    <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </Grid>
+                                </Grid>
+                            </Frame>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!--  ═══════════════════════════════════════════════════════  -->
+        <!--  POPUP OVERLAY  -->
+        <!--  ═══════════════════════════════════════════════════════  -->
+        <Grid
+            Grid.Row="0"
+            Grid.RowSpan="3"
+            Padding="20"
+            BackgroundColor="#90000000"
+            IsVisible="{Binding Source={x:Reference this}, Path=IsPopupVisible}"
+            ZIndex="3000">
+
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnPopupBackgroundTapped" />
+            </Grid.GestureRecognizers>
+
+            <Frame
+                Padding="0"
+                BackgroundColor="White"
+                CornerRadius="16"
+                HasShadow="True"
+                HorizontalOptions="Center"
+                MaximumWidthRequest="500"
+                VerticalOptions="Center">
+
+                <Grid RowDefinitions="Auto,*,Auto">
+
+                    <!--  Header  -->
+                    <Frame
+                        Grid.Row="0"
+                        Padding="20"
+                        BackgroundColor="{StaticResource Primary}"
+                        HasShadow="False">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="5">
+                                <Label
+                                    x:Name="PopupHeaderFrame"
+                                    FontAttributes="Bold"
+                                    FontSize="22"
+                                    TextColor="White" />
+                                <Label
+                                    x:Name="PopupMonthYear"
+                                    FontSize="14"
+                                    Opacity="0.9"
+                                    TextColor="White" />
+                            </VerticalStackLayout>
+                            <Button
+                                Grid.Column="1"
+                                Padding="0"
+                                BackgroundColor="Transparent"
+                                Clicked="OnClosePopupClicked"
+                                CornerRadius="20"
+                                FontSize="24"
+                                HeightRequest="40"
+                                Text="✕"
+                                TextColor="White"
+                                WidthRequest="40" />
+                        </Grid>
+                    </Frame>
+
+                    <!--  Content  -->
+                    <ScrollView Grid.Row="1" MaximumHeightRequest="400">
+                        <VerticalStackLayout Padding="20" Spacing="15">
+
+                            <!--  Dates  -->
+                            <Frame
+                                Padding="15"
+                                BackgroundColor="#E3F2FD"
+                                CornerRadius="8"
+                                HasShadow="False">
+                                <Label
+                                    x:Name="PopupDateRange"
+                                    Style="{StaticResource lblPopUpInfo}"
+                                    TextColor="#1976D2" />
+                            </Frame>
+
+                            <!--  Platform & Guests  -->
+                            <Frame BackgroundColor="#F3E5F5" Style="{StaticResource frmPopUp}">
+                                <Grid
+                                    ColumnDefinitions="*,Auto"
+                                    RowDefinitions="*,*"
+                                    RowSpacing="10">
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        Style="{StaticResource lblPopUpTitle}"
+                                        Text="🏢 Platform :"
+                                        TextColor="#7B1FA2" />
+                                    <Label
+                                        x:Name="PopupPlatform"
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        HorizontalTextAlignment="End"
+                                        Style="{StaticResource lblPopUpInfo}"
+                                        TextColor="#212121" />
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        Style="{StaticResource lblPopUpTitle}"
+                                        Text="👥 Guests"
+                                        TextColor="#7B1FA2" />
+                                    <Label
+                                        x:Name="PopupGuests"
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        Style="{StaticResource lblPopUpInfo}"
+                                        TextColor="#212121" />
+                                </Grid>
+                            </Frame>
+
+                            <!--  Comments  -->
+                            <Frame BackgroundColor="#FFF8E1" Style="{StaticResource frmPopUp}">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label
+                                        Grid.Column="0"
+                                        Style="{StaticResource lblPopUpTitle}"
+                                        Text="📝 Comments"
+                                        TextColor="#E65100" />
+                                    <Label
+                                        x:Name="PopupComments"
+                                        Grid.Column="1"
+                                        Style="{StaticResource lblPopUpInfo}"
+                                        TextColor="#212121" />
+                                </Grid>
+                            </Frame>
+
+                            <!--  Financial info  -->
+                            <Frame BackgroundColor="#E8F5E9" Style="{StaticResource frmPopUp}">
+                                <Grid
+                                    ColumnDefinitions="*,Auto"
+                                    RowDefinitions="Auto,Auto"
+                                    RowSpacing="10">
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        Style="{StaticResource lblPopUpTitle}"
+                                        Text="💳 Fee"
+                                        TextColor="#558B2F"
+                                        VerticalOptions="Center" />
+                                    <Label
+                                        x:Name="PopupFee"
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Style="{StaticResource lblPopUpInfo}"
+                                        TextColor="#558B2F" />
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        Style="{StaticResource lblPopUpTitle}"
+                                        Text="💰 Net Profit"
+                                        TextColor="#2E7D32"
+                                        VerticalOptions="Center" />
+                                    <Label
+                                        x:Name="PopupNetProfit"
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        Style="{StaticResource lblPopUpInfo}"
+                                        TextColor="#2E7D32" />
+                                </Grid>
+                            </Frame>
+
+                        </VerticalStackLayout>
+                    </ScrollView>
+
+                    <!--  Action Buttons  -->
+                    <Grid
+                        Grid.Row="2"
+                        Padding="20"
+                        BackgroundColor="#F5F5F5"
+                        ColumnDefinitions="*,*,*,*"
+                        ColumnSpacing="8">
+
+                        <Button
+                            Grid.Column="0"
+                            Padding="8,12"
+                            BackgroundColor="#1976D2"
+                            Clicked="OnNewRecPopupClicked"
+                            CornerRadius="8"
+                            FontSize="13"
+                            Text="➕ New"
+                            TextColor="White" />
+                        <Button
+                            Grid.Column="1"
+                            Padding="8,12"
+                            BackgroundColor="#388E3C"
+                            Clicked="OnEditPopupClicked"
+                            CornerRadius="8"
+                            FontSize="13"
+                            Text="✏️ Edit"
+                            TextColor="White" />
+                        <Button
+                            Grid.Column="2"
+                            Padding="8,12"
+                            BackgroundColor="#E53935"
+                            Clicked="OnCancelReservationClicked"
+                            CornerRadius="8"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="🚫 Cancel"
+                            TextColor="White" />
+                        <Button
+                            Grid.Column="3"
+                            Padding="8,12"
+                            BackgroundColor="#9E9E9E"
+                            Clicked="OnClosePopupClicked"
+                            CornerRadius="8"
+                            FontSize="13"
+                            Text="Exit"
+                            TextColor="White" />
+                    </Grid>
+                </Grid>
+            </Frame>
+        </Grid>
+
+    </Grid>
+</ContentPage>

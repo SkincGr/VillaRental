@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.ExpensesByYear"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="this"
+    Title="Expenses By Year">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+      
+
+            <!-- Year Range Selection -->
+            <Frame
+                Padding="15"
+                BackgroundColor="#F5F5F5"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="📅 Select Year Range:" />
+                    
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0" Spacing="5">
+                            <Label Text="From Year:" FontSize="14" />
+                            <Picker
+                                x:Name="FromYearPicker"
+                                FontSize="16"
+                                
+                                SelectedIndexChanged="OnYearRangeChanged" />
+                        </VerticalStackLayout>
+                        
+                        <VerticalStackLayout Grid.Column="1" Spacing="5">
+                            <Label Text="To Year:" FontSize="14" />
+                            <Picker
+                                x:Name="ToYearPicker"
+                                FontSize="16"
+                                SelectedIndexChanged="OnYearRangeChanged" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    
+                    <Button
+                        Clicked="OnLoadDataClicked"
+                        CornerRadius="8"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        HeightRequest="45"
+                        Text="🔄 Load Data"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Data Table -->
+            <Frame
+                Padding="0"
+                BackgroundColor="White"
+                CornerRadius="10"
+                HasShadow="True">
+                <VerticalStackLayout Spacing="0">
+                    
+                    <!-- Table Header -->
+                    <Grid
+                        Padding="15,12"
+                        BackgroundColor="{StaticResource Primary}"
+                        ColumnDefinitions="40,*,*,*,70"
+                        ColumnSpacing="10">
+                        <Label
+                            Grid.Column="0"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            HorizontalOptions="Center"
+                            Text="Year"
+                            TextColor="White"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            HorizontalOptions="Center"
+                            Text="Income"
+                            TextColor="White"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="2"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            HorizontalOptions="Center"
+                            Text="Expens"
+                            TextColor="White"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="3"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            HorizontalOptions="Center"
+                            Text="Profit"
+                            TextColor="White"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="4"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            HorizontalOptions="Center"
+                            Text="% Exp"
+                            TextColor="White"
+                            VerticalOptions="Center" />
+                    </Grid>
+                    
+                    <!-- Data Rows -->
+                    <CollectionView
+                        x:Name="DataCollectionView"
+                        SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid
+                                    Padding="15,12"
+                                    ColumnDefinitions="42,*,*,*,70"
+                                    ColumnSpacing="10">
+                                    
+                                    <!-- Add alternating background colors -->
+                                    <Grid.Triggers>
+                                        <DataTrigger
+                                            Binding="{Binding IsEvenRow}"
+                                            TargetType="Grid"
+                                            Value="True">
+                                            <Setter Property="BackgroundColor" Value="#F9F9F9" />
+                                        </DataTrigger>
+                                    </Grid.Triggers>
+                                    
+                                    <!-- Separator Line -->
+                                    <BoxView
+                                        Grid.ColumnSpan="5"
+                                        HeightRequest="1"
+                                        Color="#E0E0E0"
+                                        VerticalOptions="Start" />
+                                    
+                                    <!-- Year -->
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontSize="16"
+                                        HorizontalOptions="Center"
+                                        Text="{Binding Year}"
+                                        TextColor="{StaticResource Primary}"
+                                        VerticalOptions="Center" />
+                                    
+                                    <!-- Profit After Tax -->
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="14"
+                                        HorizontalOptions="Center"
+                                        Text="{Binding ProfitAfterTaxFormatted}"
+                                        TextColor="#2E7D32"
+                                        VerticalOptions="Center" />
+                                    
+                                    <!-- Expenses -->
+                                    <Label
+                                        Grid.Column="2"
+                                        FontSize="14"
+                                        HorizontalOptions="Center"
+                                        Text="{Binding ExpensesFormatted}"
+                                        TextColor="#D32F2F"
+                                        VerticalOptions="Center" />
+                                    
+                                    <!-- Final Profit -->
+                                    <Label
+                                        Grid.Column="3"
+                                        FontAttributes="Bold"
+                                        FontSize="14"
+                                        HorizontalOptions="Center"
+                                        Text="{Binding FinalProfitFormatted}"
+                                        TextColor="{Binding FinalProfitColor}"
+                                        VerticalOptions="Center" />
+                                    
+                                    <!-- Expense Percentage -->
+                                    <Frame
+                                        Grid.Column="4"
+                                        Padding="8,4"
+                                        BackgroundColor="{Binding ExpensePercentageColor}"
+                                        CornerRadius="6"
+                                        HasShadow="False"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center">
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="12"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding ExpensePercentageFormatted}"
+                                            TextColor="White"
+                                            VerticalOptions="Center" />
+                                    </Frame>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    
+                    <!-- No Data Message -->
+                    <Label
+                        x:Name="NoDataLabel"
+                        Margin="20"
+                        FontSize="14"
+                        HorizontalOptions="Center"
+                        IsVisible="False"
+                        Text="No data available. Please select a year range and click 'Load Data'."
+                        TextColor="#666"
+                        VerticalOptions="Center" />
+                    
+                    <!-- Totals Row -->
+                    <BoxView
+                        HeightRequest="2"
+                        Color="{StaticResource Primary}" />
+                    
+                    <Grid
+                        Padding="15,12"
+                        BackgroundColor="#E3F2FD"
+                        ColumnDefinitions="45,*,*,*,70"
+                        ColumnSpacing="10">
+                        <Label
+                            Grid.Column="0"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            HorizontalOptions="Center"
+                            Text="TOTAL"
+                            TextColor="{StaticResource Primary}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            x:Name="TotalProfitLabel"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            HorizontalOptions="Center"
+                            Text="0"
+                            TextColor="#2E7D32"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="2"
+                            x:Name="TotalExpensesLabel"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            HorizontalOptions="Center"
+                            Text="0"
+                            TextColor="#D32F2F"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="3"
+                            x:Name="TotalFinalProfitLabel"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            HorizontalOptions="Center"
+                            Text="0"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="4"
+                            x:Name="AvgExpensePercentageLabel"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            HorizontalOptions="Center"
+                            Text="0.0%"
+                            TextColor="{StaticResource Primary}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+          
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.AnalyticsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title=" Stat By Month">
+
+    <Grid Padding="0" RowDefinitions="80,80,Auto,Auto">
+
+        <!--  Year Selection  -->
+        <Grid
+            Grid.Row="0"
+            Padding="15,20"
+            BackgroundColor="{StaticResource Primary}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="60" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="60" />
+            </Grid.ColumnDefinitions>
+
+            <Button
+                Grid.Column="0"
+                BackgroundColor="Transparent"
+                Clicked="OnPreviousYearClicked"
+                FontSize="20"
+                Text="◀"
+                TextColor="White" />
+
+            <Label
+                x:Name="YearLabel"
+                Grid.Column="1"
+                FontAttributes="Bold"
+                FontSize="28"
+                HorizontalOptions="Center"
+                Text="2026"
+                TextColor="White"
+                VerticalOptions="Center" />
+
+            <Button
+                Grid.Column="2"
+                BackgroundColor="Transparent"
+                Clicked="OnNextYearClicked"
+                FontSize="20"
+                Text="▶"
+                TextColor="White" />
+        </Grid>
+
+        <!--  Summary Cards  -->
+
+
+        <Grid
+            Grid.Row="1"
+            Padding="10"
+            ColumnDefinitions="*,*,*,*"
+            ColumnSpacing="8">
+
+            <Frame
+                Grid.Column="0"
+                Padding="8"
+                BackgroundColor="#E8F5E9"
+                CornerRadius="8"
+                HasShadow="False">
+                <VerticalStackLayout Spacing="2">
+                    <Label
+                        FontSize="10"
+                        HorizontalOptions="Center"
+                        Text="Rentals"
+                        TextColor="Gray" />
+                    <Label
+                        x:Name="TotalRentalsLabel"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        HorizontalOptions="Center"
+                        Text="0"
+                        TextColor="#2E7D32" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame
+                Grid.Column="1"
+                Padding="8"
+                BackgroundColor="#E3F2FD"
+                CornerRadius="8"
+                HasShadow="False">
+                <VerticalStackLayout Spacing="2">
+                    <Label
+                        FontSize="10"
+                        HorizontalOptions="Center"
+                        Text="Days"
+                        TextColor="Gray" />
+                    <Label
+                        x:Name="RentedDaysLabel"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        HorizontalOptions="Center"
+                        Text="0"
+                        TextColor="#1976D2" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame
+                Grid.Column="2"
+                Padding="8"
+                BackgroundColor="#FFF3E0"
+                CornerRadius="8"
+                HasShadow="False">
+                <VerticalStackLayout Spacing="2">
+                    <Label
+                        FontSize="10"
+                        HorizontalOptions="Center"
+                        Text="Rental -"
+                        TextColor="Gray" />
+                    <Label
+                        x:Name="TotalRentalsCanLabel"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        HorizontalOptions="Center"
+                        Text="0%"
+                        TextColor="#E65100" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame
+                Grid.Column="3"
+                Padding="8"
+                BackgroundColor="#F3E5F5"
+                CornerRadius="8"
+                HasShadow="False">
+                <VerticalStackLayout Spacing="2">
+                    <Label
+                        FontSize="10"
+                        HorizontalOptions="Center"
+                        Text="Days -"
+                        TextColor="Gray" />
+                    <Label
+                        x:Name="DaysCanLabel"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        HorizontalOptions="Center"
+                        Text="0"
+                        TextColor="#7B1FA2" />
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+
+        <Frame Grid.Row="2" Padding="8">
+            <!--  Table  -->
+            <ScrollView Grid.Row="2" Padding="3,3">
+                <VerticalStackLayout x:Name="TableContainer" Spacing="0" />
+            </ScrollView>
+        </Frame>
+
+
+        <!--  Financial Summary  -->
+        <Frame
+            Grid.Row="3"
+            Margin="-5,0,-5,0"
+            Padding="15,1"
+            BackgroundColor="White"
+            HasShadow="True">
+            <VerticalStackLayout Spacing="10">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HorizontalOptions="Center"
+                    Text="💰 Financial Summary" />
+
+                <Grid
+                    ColumnDefinitions="1.*,*,*,*"
+                    RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                    RowSpacing="8">
+
+                    <Label
+                        Grid.Column="0"
+                        FontSize="16"
+                        Text="Income :" />
+                    <Label
+                        x:Name="RevenueLabel"
+                        Grid.Column="1"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="€0"
+                        TextColor="#2E7D32" />
+
+                    <Label
+                        Grid.Column="2"
+                        FontSize="16"
+                        Text="Tax :" />
+                    <Label
+                        x:Name="TaxLabel"
+                        Grid.Column="3"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="€0 (22%)"
+                        TextColor="#2E7D32" />
+
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        FontSize="16"
+                        Text="Net Profit :" />
+                    <Label
+                        x:Name="NetProfitLabel"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        FontSize="16"
+                        Text="€0"
+                        TextColor="{StaticResource Primary}" />
+
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        FontSize="16"
+                        Text="Expenses :" />
+                    <Label
+                        x:Name="ExpensesLabel"
+                        Grid.Row="1"
+                        Grid.Column="3"
+                        FontSize="16"
+                        Text="€0"
+                        TextColor="{StaticResource Primary}" />
+
+
+
+                    <BoxView
+                        Grid.Row="2"
+                        Grid.ColumnSpan="4"
+                        HeightRequest="1"
+                        Color="{StaticResource Gray200}" />
+
+                    <Label
+                        Grid.Row="3"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="Profit :"
+                        TextColor="Blue" />
+                    <Label
+                        x:Name="FinalProfit"
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="€0"
+                        TextColor="Blue" />
+
+
+                    <Label
+                        Grid.Row="3"
+                        Grid.Column="2"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="Loss :"
+                        TextColor="Red" />
+                    <Label
+                        x:Name="LosLabel"
+                        Grid.Row="3"
+                        Grid.Column="3"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="€0"
+                        TextColor="Red" />
+
+
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+
+    </Grid>
+</ContentPage>

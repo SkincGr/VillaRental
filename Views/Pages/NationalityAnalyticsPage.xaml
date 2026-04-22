@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VillaRentalApp.Views.Pages.NationalityAnalyticsPage"
+             Title="📊 Visitors by Nationality"
+             BackgroundColor="#F5F5F5">
+
+
+    <Grid RowDefinitions="Auto,*" Padding="0">
+        
+            <!-- Loading Indicator -->
+            <ActivityIndicator x:Name="LoadingIndicator"
+                             IsRunning="False"
+                             Color="{StaticResource Primary}"
+                             HeightRequest="50"
+                             Margin="0,20,0,0"/>
+
+            <!-- Summary Cards -->
+            <Grid Margin="15,20,15,10"
+                  ColumnDefinitions="*,*,*"
+                  ColumnSpacing="10">
+
+                <!-- Total Visitors -->
+                <Frame Grid.Column="0"
+                       BackgroundColor="White"
+                       Padding="15"
+                       CornerRadius="12"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="👥"
+                               FontSize="32"
+                               HorizontalOptions="Center"/>
+                        <Label x:Name="TotalVisitorsLabel"
+                               Text="0"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Total Visitors"
+                               FontSize="12"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Total Countries -->
+                <Frame Grid.Column="1"
+                       BackgroundColor="White"
+                       Padding="15"
+                       CornerRadius="12"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="🌍"
+                               FontSize="32"
+                               HorizontalOptions="Center"/>
+                        <Label x:Name="TotalCountriesLabel"
+                               Text="0"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#FF6F00"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Countries"
+                               FontSize="12"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Avg per Country -->
+                <Frame Grid.Column="2"
+                       BackgroundColor="White"
+                       Padding="15"
+                       CornerRadius="12"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="📈"
+                               FontSize="32"
+                               HorizontalOptions="Center"/>
+                        <Label x:Name="AvgPerCountryLabel"
+                               Text="0"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#00897B"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Avg/Country"
+                               FontSize="12"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+         
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="8">
+
+                <!-- Data Table -->
+                <Frame Margin="15,10,15,20"
+                    BackgroundColor="Blue"
+                    Padding="0"
+                    CornerRadius="12"
+                    HasShadow="True">
+                    <VerticalStackLayout x:Name="DataTableContainer" Spacing="0">
+                        <Label Text="Detailed Breakdown"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="#212121"
+                                Padding="20,15,20,10"/>
+                    </VerticalStackLayout>
+                </Frame> 
+                
+                
+                
+                <!-- Bar Chart -->
+                <Frame Margin="15,10,15,20"
+                    BackgroundColor="White"
+                    Padding="0"
+                    CornerRadius="12"
+                    HasShadow="True">
+
+                    <Grid RowDefinitions="Auto,*">
+                        <!-- Header -->
+                        <Label Text="Cumulative Trend (Bar Chart)"
+                           BackgroundColor="#5E35B1"
+                           TextColor="White"
+                           Padding="15"
+                            FontAttributes="Bold" HorizontalTextAlignment="Center"   />
+                        <!-- Content -->
+                        <VerticalStackLayout Grid.Row="1" Padding="15">
+                           <GraphicsView x:Name="BarChartView" HeightRequest="400"/>
+                           </VerticalStackLayout>
+                             <VerticalStackLayout Grid.Row="0" Padding="15">
+                          </VerticalStackLayout>
+                    </Grid>
+                </Frame>
+
+            <!-- Line Chart -->
+                <Frame Margin="15,10,15,20"
+                    BackgroundColor="White"
+                    Padding="0"
+                    CornerRadius="12"
+                    HasShadow="True">
+
+                    <Grid RowDefinitions="Auto,*">
+                        <!-- Header -->
+                        <Label Text="Cumulative Trend (Line Chart)"
+                           BackgroundColor="#5E35B1"
+                           TextColor="White"
+                           Padding="15"
+                           FontAttributes="Bold" HorizontalTextAlignment="Center"   />
+                        <!-- Content -->
+                        <VerticalStackLayout Grid.Row="1" Padding="15">
+                            <GraphicsView x:Name="LineChartView" HeightRequest="500"/>
+                        </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="0" Padding="15">
+                        </VerticalStackLayout>
+                    </Grid>
+                </Frame>
+
+            </VerticalStackLayout>
+             
+        </ScrollView>
+
+
+    </Grid>
+
+
+</ContentPage>

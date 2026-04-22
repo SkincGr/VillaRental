@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.EmailTemplateManagerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="📝 email Template Manager"
+    BackgroundColor="#F6F7FB">
+
+    <Grid RowDefinitions="Auto,*">
+
+
+        <Grid
+            Grid.Row="1"
+            Padding="16"
+            RowDefinitions="Auto,*">
+            <Border
+                Grid.Row="0"
+                Margin="0,0,0,12"
+                Padding="16"
+                BackgroundColor="White"
+                Stroke="#E6E8EF"
+                StrokeShape="RoundRectangle 16">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                    <Button
+                        x:Name="FilterTypeButton"
+                        BackgroundColor="#F7F8FC"
+                        Clicked="OnOpenFilterPopupClicked"
+                        CornerRadius="12"
+                        HorizontalOptions="Start"
+                        Text="All types"
+                        TextColor="#22304A" />
+                </Grid>
+            </Border>
+
+            <Border
+                Grid.Row="1"
+                Padding="8"
+                BackgroundColor="White"
+                Stroke="#E6E8EF"
+                StrokeShape="RoundRectangle 16">
+
+                <Grid RowDefinitions="Auto,*">
+
+                    <!--  Tabs  -->
+                    <Grid
+                        Padding="8"
+                        ColumnDefinitions="*,*,*"
+                        ColumnSpacing="8">
+                        <Button
+                            x:Name="TemplatesTabButton"
+                            BackgroundColor="#512DA8"
+                            Clicked="OnTemplatesTabClicked"
+                            CornerRadius="12"
+                            Text="Templates"
+                            TextColor="White" />
+
+                        <Button
+                            x:Name="EditorTabButton"
+                            Grid.Column="1"
+                            BackgroundColor="#ECEFF8"
+                            Clicked="OnEditorTabClicked"
+                            CornerRadius="12"
+                            Text="Editor"
+                            TextColor="#22304A" />
+
+                        <Button
+                            x:Name="PreviewTabButton"
+                            Grid.Column="2"
+                            BackgroundColor="#ECEFF8"
+                            Clicked="OnPreviewTabClicked"
+                            CornerRadius="12"
+                            Text="Preview"
+                            TextColor="#22304A" />
+                    </Grid>
+
+                    <!--  Content  -->
+                    <Grid Grid.Row="1">
+
+                        <!--  Templates Tab  -->
+                        <Grid
+                            x:Name="TemplatesTabContent"
+                            Padding="10"
+                            IsVisible="True">
+                            <Border
+                                Padding="14"
+                                BackgroundColor="White"
+                                Stroke="#E6E8EF"
+                                StrokeShape="RoundRectangle 16">
+                                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,*">
+
+                                    <Button
+                                        Grid.Column="0"
+                                        Grid.ColumnSpan="2"
+                                        BackgroundColor="#512DA8"
+                                        Clicked="OnNewTemplateClicked"
+                                        CornerRadius="12"
+                                        HorizontalOptions="Start"
+                                        Text="＋ Νέο Template"
+                                        TextColor="White"
+                                        WidthRequest="150" />
+                                    <Button
+                                        Grid.Column="0"
+                                        Grid.ColumnSpan="2"
+                                        BackgroundColor="#ECEFF8"
+                                        Clicked="OnRefreshClicked"
+                                        CornerRadius="12"
+                                        HorizontalOptions="End"
+                                        Text="↻ Refresh"
+                                        TextColor="#22304A"
+                                        WidthRequest="100" />
+
+                                    <CollectionView
+                                        x:Name="TemplatesCollectionView"
+                                        Grid.Row="1"
+                                        Grid.ColumnSpan="2"
+                                        Margin="1,20,1,1"
+                                        SelectionChanged="OnTemplateSelectionChanged"
+                                        SelectionMode="Single">
+                                        <CollectionView.EmptyView>
+                                            <VerticalStackLayout Padding="20" Spacing="8">
+                                                <Label
+                                                    FontAttributes="Bold"
+                                                    FontSize="16"
+                                                    Text="Δεν υπάρχουν templates"
+                                                    TextColor="#22304A" />
+                                                <Label Text="Πάτησε 'Νέο Template' για να δημιουργήσεις το πρώτο." TextColor="#667085" />
+                                            </VerticalStackLayout>
+                                        </CollectionView.EmptyView>
+
+                                        <CollectionView.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border
+                                                    Margin="0,0,0,10"
+                                                    Padding="12"
+                                                    BackgroundColor="#FBFCFF"
+                                                    Stroke="#ECEFF5"
+                                                    StrokeShape="RoundRectangle 14">
+
+                                                    <VerticalStackLayout Spacing="8">
+
+                                                        <Grid ColumnDefinitions="3*,*" ColumnSpacing="1">
+                                                            <VerticalStackLayout>
+                                                                <Label
+                                                                    FontAttributes="Bold"
+                                                                    FontSize="16"
+                                                                    Text="{Binding Name}"
+                                                                    TextColor="#1F2937" />
+                                                                <Label
+                                                                    FontSize="12"
+                                                                    Text="{Binding TypeName}"
+                                                                    TextColor="#6B7280" />
+                                                            </VerticalStackLayout>
+
+                                                            <Button
+                                                                Grid.Column="1"
+                                                                Padding="0"
+                                                                BackgroundColor="#EEF2FF"
+                                                                Clicked="OnEditTemplateClicked"
+                                                                CommandParameter="{Binding}"
+                                                                CornerRadius="20"
+                                                                HeightRequest="40"
+                                                                Text="✎"
+                                                                TextColor="#4338CA"
+                                                                WidthRequest="40" />
+                                                        </Grid>
+
+                                                        <Label
+                                                            FontSize="13"
+                                                            MaxLines="2"
+                                                            Text="{Binding Subject}"
+                                                            TextColor="#4B5563" />
+
+                                                        <HorizontalStackLayout Spacing="8">
+                                                            <Button
+                                                                BackgroundColor="#E8F5E9"
+                                                                Clicked="OnDuplicateTemplateClicked"
+                                                                CommandParameter="{Binding}"
+                                                                CornerRadius="10"
+                                                                FontSize="12"
+                                                                Text="Duplicate"
+                                                                TextColor="#2E7D32" />
+                                                            <Button
+                                                                BackgroundColor="#FFEBEE"
+                                                                Clicked="OnDeleteTemplateClicked"
+                                                                CommandParameter="{Binding}"
+                                                                CornerRadius="10"
+                                                                FontSize="12"
+                                                                Text="Delete"
+                                                                TextColor="#C62828" />
+                                                        </HorizontalStackLayout>
+                                                    </VerticalStackLayout>
+                                                </Border>
+                                            </DataTemplate>
+                                        </CollectionView.ItemTemplate>
+                                    </CollectionView>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <!--  Editor Tab  -->
+                        <ScrollView x:Name="EditorTabContent" IsVisible="False">
+                            <Grid Padding="10">
+                                <Border
+                                    Padding="16"
+                                    BackgroundColor="White"
+                                    Stroke="#E6E8EF"
+                                    StrokeShape="RoundRectangle 16">
+                                    <VerticalStackLayout Spacing="14">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="18"
+                                                Text="Editor"
+                                                TextColor="#22304A"
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                x:Name="EditorModeLabel"
+                                                Grid.Column="1"
+                                                FontSize="12"
+                                                Text="New template"
+                                                TextColor="#667085"
+                                                VerticalOptions="Center" />
+                                        </Grid>
+
+                                        <Entry
+                                            x:Name="TemplateNameEntry"
+                                            BackgroundColor="#F7F8FC"
+                                            Placeholder="Όνομα template" />
+
+                                        <Picker
+                                            x:Name="EditorTypePicker"
+                                            Title="Κατηγορία template"
+                                            BackgroundColor="#F7F8FC"
+                                            ItemDisplayBinding="{Binding Name}" />
+
+                                        <Entry
+                                            x:Name="SubjectEntry"
+                                            BackgroundColor="#F7F8FC"
+                                            Placeholder="Subject"
+                                            TextChanged="OnPreviewInputChanged" />
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            Text="Διαθέσιμα πεδία"
+                                            TextColor="#22304A" />
+
+                                        <FlexLayout
+                                            x:Name="TokensFlexLayout"
+                                            AlignItems="Start"
+                                            Direction="Row"
+                                            JustifyContent="Start"
+                                            Wrap="Wrap" />
+
+                                        <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*" ColumnSpacing="8">
+                                            <Button
+                                                BackgroundColor="#EEF2FF"
+                                                Clicked="OnInsertHtmlSnippetClicked"
+                                                CommandParameter="&lt;p&gt;&lt;/p&gt;"
+                                                CornerRadius="10"
+                                                Text="&lt;p&gt;"
+                                                TextColor="#3730A3" />
+                                            <Button
+                                                Grid.Column="1"
+                                                BackgroundColor="#EEF2FF"
+                                                Clicked="OnInsertHtmlSnippetClicked"
+                                                CommandParameter="&lt;strong&gt;&lt;/strong&gt;"
+                                                CornerRadius="10"
+                                                Text="Bold"
+                                                TextColor="#3730A3" />
+                                            <Button
+                                                Grid.Column="2"
+                                                BackgroundColor="#EEF2FF"
+                                                Clicked="OnInsertHtmlSnippetClicked"
+                                                CommandParameter="&lt;a href='https://example.com'&gt;link&lt;/a&gt;"
+                                                CornerRadius="10"
+                                                Text="Link"
+                                                TextColor="#3730A3" />
+                                            <Button
+                                                Grid.Column="3"
+                                                BackgroundColor="#EEF2FF"
+                                                Clicked="OnInsertHtmlSnippetClicked"
+                                                CommandParameter="&lt;a href='https://example.com' style='display:inline-block;padding:12px 18px;background:#512DA8;color:#fff;text-decoration:none;border-radius:8px;'&gt;View Details&lt;/a&gt;"
+                                                CornerRadius="10"
+                                                Text="CTA"
+                                                TextColor="#3730A3" />
+                                        </Grid>
+
+                                        <Editor
+                                            x:Name="BodyEditor"
+                                            AutoSize="Disabled"
+                                            BackgroundColor="#F7F8FC"
+                                            HeightRequest="340"
+                                            Placeholder="HTML body..."
+                                            TextChanged="OnPreviewInputChanged" />
+
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                            <Button
+                                                BackgroundColor="#512DA8"
+                                                Clicked="OnSaveTemplateClicked"
+                                                CornerRadius="12"
+                                                Text="Save"
+                                                TextColor="White" />
+                                            <Button
+                                                Grid.Column="1"
+                                                BackgroundColor="#ECEFF8"
+                                                Clicked="OnClearEditorClicked"
+                                                CornerRadius="12"
+                                                Text="Clear"
+                                                TextColor="#22304A" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </ScrollView>
+
+                        <!--  Preview Tab  -->
+                        <ScrollView x:Name="PreviewTabContent" IsVisible="False">
+                            <Grid Padding="10">
+                                <Border
+                                    Padding="16"
+                                    BackgroundColor="#FCFCFE"
+                                    Stroke="#E6E8EF"
+                                    StrokeShape="RoundRectangle 16">
+                                    <VerticalStackLayout Spacing="12">
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="18"
+                                            Text="Preview"
+                                            TextColor="#22304A" />
+                                        <Label
+                                            FontSize="12"
+                                            Text="Live preview με sample placeholder values"
+                                            TextColor="#667085" />
+                                        <Border
+                                            Padding="12"
+                                            BackgroundColor="White"
+                                            Stroke="#E6E8EF"
+                                            StrokeShape="RoundRectangle 14">
+                                            <VerticalStackLayout Spacing="10">
+                                                <Label
+                                                    x:Name="PreviewSubjectLabel"
+                                                    FontAttributes="Bold"
+                                                    FontSize="16"
+                                                    TextColor="#1F2937" />
+                                                <WebView x:Name="PreviewWebView" HeightRequest="520" />
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </ScrollView>
+
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid
+            x:Name="FilterPopupOverlay"
+            Grid.RowSpan="2"
+            IsVisible="False"
+            ZIndex="100">
+            <BoxView Color="#66000000">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCloseFilterPopupTapped" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+
+            <Border
+                Margin="24"
+                Padding="12"
+                BackgroundColor="White"
+                HorizontalOptions="Center"
+                MaximumWidthRequest="520"
+                Stroke="#E6E8EF"
+                StrokeShape="RoundRectangle 16"
+                VerticalOptions="Center">
+                <Grid RowDefinitions="Auto,*">
+                    <Label
+                        Margin="8,4,8,8"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="Filter by category"
+                        TextColor="#22304A" />
+
+                    <CollectionView
+                        x:Name="FilterOptionsCollectionView"
+                        Grid.Row="1"
+                        SelectionChanged="OnFilterOptionSelectionChanged"
+                        SelectionMode="Single">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border
+                                    Margin="0,0,0,8"
+                                    Padding="10"
+                                    BackgroundColor="#FBFCFF"
+                                    Stroke="#ECEFF5"
+                                    StrokeShape="RoundRectangle 12">
+                                    <Label
+                                        FontSize="14"
+                                        Text="{Binding DisplayText}"
+                                        TextColor="#1F2937" />
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

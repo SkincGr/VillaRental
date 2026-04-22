@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.DataEditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:VillaRentalApp.Models"
+    x:Name="this"
+    Title="Customers">
+
+    <ContentPage.Resources>
+        <x:Double x:Key="BoxHeighht">30</x:Double>
+
+        <Style x:Key="frmPopUp"  TargetType="Frame"   CanCascade="True"   >
+            <Setter Property="Padding"   Value="10" />
+            <Setter Property="BackgroundColor"   Value="#F3E5F5" />
+            <Setter Property="CornerRadius"   Value="8" />
+
+            <Setter Property="HasShadow"   Value="False" />
+        </Style>
+
+        <Style x:Key="lblPopUpTitle"  TargetType="Label"   CanCascade="True"  >
+            <Setter Property="FontSize"   Value="16" />
+            <Setter Property="FontAttributes"   Value="Bold" />
+            <Setter Property="TextColor"  Value="#E65100" />
+            <Setter Property="VerticalOptions"  Value="Center" />
+        </Style>
+
+        <Style x:Key="lblPopUpInfo"  TargetType="Label"   CanCascade="True"  >
+            <Setter Property="FontAttributes"   Value="Bold" />
+            <Setter Property="FontSize"   Value="16" />
+            <Setter Property="HorizontalOptions"   Value="Center" />
+            <Setter Property="TextColor"  Value="#212121" />
+        </Style>
+
+    </ContentPage.Resources>
+    
+
+    <!-- Wrapper Grid for proper z-order -->
+    <Grid>
+        <!-- Main Content -->
+        <Grid RowDefinitions="Auto,Auto,*">
+            <!-- Info Bar -->
+            <Frame
+                Grid.Row="1"
+                Margin="0"
+                Padding="15,10"
+                BackgroundColor="#F5F5F5"
+                CornerRadius="0"
+                HasShadow="False">
+                <Label
+                    x:Name="TotalItemsLabel"
+                    FontAttributes="Bold"
+                    FontSize="14"
+                    HorizontalOptions="End"
+                    Text="Total: 0 items" />
+            </Frame>
+
+            <!-- Data Grid -->
+            <ScrollView Grid.Row="2">
+                <VerticalStackLayout Padding="15" Spacing="15">
+                    <!-- Data List -->
+                    <CollectionView
+                        x:Name="CustomerCollectionView"
+                        SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame
+                                    Margin="0,0,0,10"
+                                    Padding="15"
+                                    BackgroundColor="White"
+                                    CornerRadius="8"
+                                    HasShadow="True">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <!-- Left side -->
+                                        <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="16"
+                                                Text="{Binding DisplayName}"
+                                                TextColor="#212121" />
+                                            <Label
+                                                FontSize="14"
+                                                Text="{Binding MonthYear}"
+                                                TextColor="#757575" />
+                                            <Label
+                                                FontSize="14"
+                                                Text="{Binding emailIs}"
+                                                TextColor="#757575" />
+                                            <Label
+                                                FontSize="14"
+                                                Text="{Binding Telephone}"
+                                                TextColor="#757575" />
+                                        </VerticalStackLayout>
+
+                                        <!-- Right side buttons -->
+                                        <HorizontalStackLayout
+                                            Grid.Column="1"
+                                            Spacing="8"
+                                            VerticalOptions="End">
+                                            <Button
+                                                Clicked="OnEditClicked"
+                                                HeightRequest="40"
+                                                Text="✏️"
+                                               
+                                                WidthRequest="40" />
+                                            <Button
+                                                Clicked="OnDeleteClicked"
+                                                HeightRequest="40"
+                                                Text="🗑️"
+                                                WidthRequest="40" />
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <!-- Empty State -->
+                    <VerticalStackLayout
+                        Padding="0,50"
+                        HorizontalOptions="Center"
+                        IsVisible="{Binding Source={x:Reference this}, Path=IsEmpty}"
+                        Spacing="10">
+                        <Label
+                            FontSize="48"
+                            HorizontalOptions="Center"
+                            Text="📭" />
+                        <Label
+                            FontSize="18"
+                            HorizontalOptions="Center"
+                            Text="No customers found"
+                            TextColor="#757575" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+        <!-- Popup Overlay (Last child = on top) -->
+        <Grid IsVisible="{Binding Source={x:Reference this}, Path=IsPopupVisible}">
+            <!-- Dark background -->
+            <BoxView BackgroundColor="#90000000">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnPopupBackgroundTapped" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+
+            <!-- Popup Content -->
+            <Frame
+                Margin="20"
+                Padding="0"
+                 
+                CornerRadius="16"
+                HasShadow="True"
+                HorizontalOptions="Center"
+                MaximumWidthRequest="500"
+                VerticalOptions="Center"
+                BackgroundColor="#FFF3E0">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <!-- Header -->
+                    <Grid
+                        Grid.Row="0"
+                        Padding="20,15"
+                        BackgroundColor="{StaticResource Primary}"
+                        ColumnDefinitions="*,Auto">
+                        <Label
+                            x:Name="PopupTitle"
+                            Grid.Column="0"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            Text="Edit Customer"
+                            TextColor="White"
+                            VerticalOptions="Center" />
+                        <Button
+                            Grid.Column="1"
+                            BackgroundColor="Transparent"
+                            Clicked="OnClosePopupClicked"
+                            FontSize="20"
+                            HeightRequest="40"
+                            Text="✕"
+                            TextColor="White"
+                            WidthRequest="40" />
+                    </Grid>
+
+                    <!-- Content -->
+                    <ScrollView Grid.Row="1" MaximumHeightRequest="300">
+                        <VerticalStackLayout Padding="15" Spacing="15" >
+                            <!-- Name -->
+                            <Frame Style="{StaticResource frmPopUp}" BackgroundColor="#F3E5F5" >
+                                <Grid ColumnDefinitions="75,Auto">
+                                    <Label  Style="{StaticResource lblPopUpTitle}" Text="Name *" />
+                                    <Entry   x:Name="PopupName" Placeholder="Enter name" Grid.Column="1" 
+                                              Style="{StaticResource lblPopUpTitle}" ReturnType="Next" />
+                                </Grid>
+                            </Frame>
+                             
+
+                            <!-- Email -->
+                            <Frame
+                                Style="{StaticResource frmPopUp}" BackgroundColor="#E3F2FD" >
+                                <Grid ColumnDefinitions="*,Auto" RowSpacing="10">
+                                    <Label  Style="{StaticResource lblPopUpTitle}" Text="Email " />
+                                    <Entry
+                                        x:Name="PopupEmail" Placeholder="Enter email" Grid.Column="1" Grid.ColumnSpan="2"
+                                        ReturnType="Next"  Style="{StaticResource lblPopUpTitle}" />
+                                </Grid>
+                            </Frame>
+                            
+
+                            <!-- Phone -->
+                            <Frame  Style="{StaticResource frmPopUp}" BackgroundColor="#F3E5F5" >
+                                <Grid ColumnDefinitions="*,Auto" RowSpacing="10">
+                                    <Label Style="{StaticResource lblPopUpTitle}" Text="Phone " />
+                                    <Entry  x:Name="PopupPhone" Placeholder="Enter phone" Grid.Column="1" Grid.ColumnSpan="2"
+                                        ReturnType="Done"   Style="{StaticResource lblPopUpTitle}" />
+                                </Grid>
+                            </Frame>
+                            
+                        </VerticalStackLayout>
+                    </ScrollView>
+
+                    <!-- Actions -->
+                    <Grid
+                        Grid.Row="2"
+                        Padding="20,15"
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="10">
+                        <Button
+                            Grid.Column="0"
+                            BackgroundColor="#9E9E9E"
+                            Clicked="OnCancelPopupClicked"
+                            CornerRadius="8"
+                            FontSize="16"
+                            HeightRequest="45"
+                            Text="Cancel"
+                            TextColor="White" />
+                        <Button
+                            Grid.Column="1"
+                            BackgroundColor="{StaticResource Primary}"
+                            Clicked="OnSavePopupClicked"
+                            CornerRadius="8"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            HeightRequest="45"
+                            Text="💾 Save"
+                            TextColor="White" />
+                    </Grid>
+                </Grid>
+            </Frame>
+        </Grid>
+    </Grid>
+</ContentPage>

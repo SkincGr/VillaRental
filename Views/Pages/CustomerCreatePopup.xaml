@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VillaRentalApp.ViewModels"
+             x:Class="VillaRentalApp.Views.Pages.CustomerCreatePopup"
+             x:DataType="viewmodels:CustomerCreateViewModel"
+             Title="Νέος Πελάτης">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Name -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Όνομα Πελάτη *" FontAttributes="Bold" FontSize="13"/>
+                <Frame Padding="10,0" CornerRadius="8" BorderColor="{StaticResource Gray200}" HasShadow="False">
+                    <Entry Text="{Binding Name}"
+                           Placeholder="π.χ. Γιώργος Παπαδόπουλος"/>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Nationality with Add Button -->
+            <VerticalStackLayout Spacing="4">
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="Εθνικότητα *" 
+                           FontAttributes="Bold" 
+                           FontSize="13"
+                           VerticalOptions="Center"/>
+                    <Button Text="+ Νέα Εθνικότητα"
+                            Command="{Binding AddNationalityCommand}"
+                            FontSize="11"
+                            Padding="8,4"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            CornerRadius="4"/>
+                </HorizontalStackLayout>
+                <Frame Padding="0" CornerRadius="8" BorderColor="{StaticResource Gray200}" HasShadow="False">
+                    <Picker ItemsSource="{Binding Nationalities}"
+                            SelectedItem="{Binding SelectedNationality}"
+                            Title="Επιλέξτε εθνικότητα">
+                        <Picker.ItemDisplayBinding>
+                            <Binding Path="." StringFormat="{}{0}"/>
+                        </Picker.ItemDisplayBinding>
+                    </Picker>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Email -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Email" FontAttributes="Bold" FontSize="13"/>
+                <Frame Padding="10,0" CornerRadius="8" BorderColor="{StaticResource Gray200}" HasShadow="False">
+                    <Entry Text="{Binding Email}"
+                           Placeholder="email@example.com"
+                           Keyboard="Email"/>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Phone -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Τηλέφωνο *" FontAttributes="Bold" FontSize="13"/>
+                <Frame Padding="10,0" CornerRadius="8" BorderColor="{StaticResource Gray200}" HasShadow="False">
+                    <Entry Text="{Binding Phone}"
+                           Placeholder="+30 123456789"
+                           Keyboard="Telephone"/>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Error Message -->
+            <Frame IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}"
+                   BackgroundColor="#FFEBEE"
+                   BorderColor="#FFCDD2"
+                   CornerRadius="8"
+                   Padding="12,8"
+                   HasShadow="False">
+                <Label Text="{Binding ErrorMessage}"
+                       TextColor="#C62828"
+                       FontSize="13"/>
+            </Frame>
+
+            <!-- Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                <Button Text="Ακύρωση"
+                        Command="{Binding CancelCommand}"
+                        BackgroundColor="{StaticResource Gray300}"
+                        TextColor="{StaticResource Gray900}"/>
+                <Button Grid.Column="1"
+                        Text="Αποθήκευση"
+                        Command="{Binding SaveCommand}"/>
+            </Grid>
+
+            <!-- Loading -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                             IsVisible="{Binding IsBusy}"
+                             Color="{StaticResource Primary}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

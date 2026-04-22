@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VillaRentalApp.ViewModels"
+             x:Class="VillaRentalApp.Views.Pages.LoginPage"
+             x:DataType="viewmodels:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Primary}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+
+            <!-- Logo/Title -->
+            <Label Text="🏘️" FontSize="80" HorizontalOptions="Center"/>
+            <Label Text="Villa Rental Manager"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="White"/>
+            <Label Text="Διαχείριση Κρατήσεων"
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   TextColor="White"
+                   Opacity="0.8"/>
+
+            <!-- Form Card -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="20"
+                   Padding="24"
+                   HasShadow="True"
+                   Margin="0,30,0,0">
+                <VerticalStackLayout Spacing="14">
+
+                    <!-- Form Title -->
+                    <Label Text="{Binding FormTitle}"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,6"/>
+
+                    <!-- Όνομα - μόνο στο Signup -->
+                    <VerticalStackLayout IsVisible="{Binding IsSignupMode}" Spacing="4">
+                        <Label Text="Όνομα" FontAttributes="Bold" FontSize="13"/>
+                        <Frame Padding="10,0" CornerRadius="8" BorderColor="{StaticResource Gray200}" HasShadow="False">
+                            <Entry Text="{Binding Name}"
+                                   Placeholder="Το όνομά σου"
+                                   ClearButtonVisibility="WhileEditing"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Email -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Email" FontAttributes="Bold" FontSize="13"/>
+                        <Frame Padding="10,0" CornerRadius="8" BorderColor="{StaticResource Gray200}" HasShadow="False">
+                            <Entry Text="{Binding Email}"
+                                   Placeholder="email@example.com"
+                                   Keyboard="Email"
+                                   ClearButtonVisibility="WhileEditing"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Password -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Κωδικός" FontAttributes="Bold" FontSize="13"/>
+                        <Frame Padding="10,0" CornerRadius="8" BorderColor="{StaticResource Gray200}" HasShadow="False">
+                            <Entry Text="{Binding Password}"
+                                   Placeholder="Τουλάχιστον 8 χαρακτήρες"
+                                   IsPassword="True"
+                                   ClearButtonVisibility="WhileEditing"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Error Message -->
+                    <Frame IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}"
+                           BackgroundColor="#FFEBEE"
+                           BorderColor="#FFCDD2"
+                           CornerRadius="8"
+                           Padding="12,8"
+                           HasShadow="False">
+                        <Label Text="{Binding ErrorMessage}"
+                               TextColor="#C62828"
+                               FontSize="13"/>
+                    </Frame>
+
+                    <!-- Login Button -->
+                    <Button Text="Σύνδεση"
+                            Command="{Binding LoginCommand}"
+                            IsVisible="{Binding IsLoginMode}"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            CornerRadius="10"
+                            HeightRequest="50"
+                            FontAttributes="Bold"
+                            Margin="0,6,0,0"/>
+
+                    <!-- Offline Login Button -->
+                    <Button Text="🔒 Offline Login (Local Data)"
+                            Command="{Binding OfflineLoginCommand}"
+                            IsVisible="{Binding IsOfflineMode}"
+                            BackgroundColor="#FF6F00"
+                            TextColor="White"
+                            CornerRadius="10"
+                            HeightRequest="50"
+                            FontAttributes="Bold"
+                            Margin="0,6,0,0"/>
+
+                    <!-- Signup Button -->
+                    <Button Text="Δημιουργία Λογαριασμού"
+                            Command="{Binding SignupCommand}"
+                            IsVisible="{Binding IsSignupMode}"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            CornerRadius="10"
+                            HeightRequest="50"
+                            FontAttributes="Bold"
+                            Margin="0,6,0,0"/>
+
+                    <!-- Loading -->
+                    <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                       IsVisible="{Binding IsBusy}"
+                                       Color="{StaticResource Primary}"/>
+
+                    <!-- Toggle Login/Signup -->
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="6" Margin="0,8,0,0">
+                        <Label Text="{Binding ToggleText}"
+                               FontSize="13"
+                               TextColor="{StaticResource Gray500}"
+                               VerticalOptions="Center"/>
+                        <Label Text="{Binding ToggleLinkText}"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}"
+                               VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ToggleModeCommand}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Powered by Appwrite"
+                   FontSize="12"
+                   HorizontalOptions="Center"
+                   TextColor="White"
+                   Opacity="0.5"
+                   Margin="0,16,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

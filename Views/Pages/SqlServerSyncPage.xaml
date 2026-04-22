@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.SqlServerSyncPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="SQL Server Sync">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="20">
+
+            <!--  Header  -->
+            <Label
+                FontAttributes="Bold"
+                FontSize="28"
+                HorizontalOptions="Center"
+                Text="🔄 SQL Server Synchronization" />
+
+            <!--  Connection Settings  -->
+            <Frame
+                Padding="20"
+                BackgroundColor="White"
+                BorderColor="{StaticResource Gray200}"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="🔌 Connection Settings"
+                        TextColor="{StaticResource Primary}" />
+
+                    <!--  Server  -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label FontAttributes="Bold" Text="Server:" />
+                        <Entry
+                            x:Name="ServerEntry"
+                            Placeholder="localhost or IP address"
+                            Text="localhost" />
+                    </VerticalStackLayout>
+
+                    <!--  Database  -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label FontAttributes="Bold" Text="Database:" />
+                        <Entry
+                            x:Name="DatabaseEntry"
+                            Placeholder="Database name"
+                            Text="VillaRental" />
+                    </VerticalStackLayout>
+
+                    <!--  Username  -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label FontAttributes="Bold" Text="Username:" />
+                        <Entry
+                            x:Name="UsernameEntry"
+                            Placeholder="SQL Server username"
+                            Text="sa" />
+                    </VerticalStackLayout>
+
+                    <!--  Password  -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label FontAttributes="Bold" Text="Password:" />
+                        <Entry
+                            x:Name="PasswordEntry"
+                            IsPassword="True"
+                            Placeholder="Password" />
+                    </VerticalStackLayout>
+
+                    <!--  Test Connection  -->
+                    <Button
+                        BackgroundColor="#2196F3"
+                        Clicked="OnTestConnectionClicked"
+                        Text="🔍 Test Connection"
+                        TextColor="White" />
+
+                    <!--  Connection Status  -->
+                    <Label
+                        x:Name="ConnectionStatusLabel"
+                        FontSize="14"
+                        HorizontalOptions="Center"
+                        IsVisible="False" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!--  Sync Operations  -->
+            <Frame
+                Padding="20"
+                BackgroundColor="White"
+                BorderColor="{StaticResource Gray200}"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="🔄 Sync Operations"
+                        TextColor="{StaticResource Primary}" />
+
+                    <Label
+                        FontSize="14"
+                        Text="Export: SQLite → SQL Server"
+                        TextColor="Gray" />
+
+                    <Button
+                        BackgroundColor="#4CAF50"
+                        Clicked="OnExportClicked"
+                        Text="📤 Export to SQL Server"
+                        TextColor="White" />
+
+                    <BoxView
+                        Margin="0,10"
+                        HeightRequest="1"
+                        Color="{StaticResource Gray200}" />
+
+                    <Label
+                        FontSize="14"
+                        Text="Import: SQL Server → SQLite"
+                        TextColor="Gray" />
+
+                    <Button
+                        BackgroundColor="#FF9800"
+                        Clicked="OnImportClicked"
+                        Text="📥 Import from SQL Server"
+                        TextColor="White" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!--  Results  -->
+            <Frame
+                x:Name="ResultsFrame"
+                Padding="15"
+                BackgroundColor="#E8F5E9"
+                BorderColor="#4CAF50"
+                CornerRadius="10"
+                IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="✅ Results"
+                        TextColor="#2E7D32" />
+
+                    <Label
+                        x:Name="ResultsLabel"
+                        FontSize="14"
+                        LineBreakMode="WordWrap"
+                        TextColor="#2E7D32" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!--  Info  -->
+            <Frame
+                Padding="15"
+                BackgroundColor="#E3F2FD"
+                BorderColor="#2196F3"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="ℹ️ Information"
+                        TextColor="#1976D2" />
+                    <Label LineBreakMode="WordWrap" TextColor="#1976D2">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="• Export: Sends new records from SQLite to SQL Server&#x0a;" />
+                                <Span Text="• Import: Gets new records from SQL Server to SQLite&#x0a;" />
+                                <Span Text="• Duplicates are automatically prevented&#x0a;" />
+                                <Span Text="• Tables: PLATFORMS, CUSTOMERS, NATIONALITIES, RESERVATIONS" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!--  SQL Server Setup  -->
+            <Frame
+                Padding="15"
+                BackgroundColor="#FFF3E0"
+                BorderColor="#FF9800"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="⚠️ SQL Server Setup Required"
+                        TextColor="#E65100" />
+                    <Label
+                        FontSize="12"
+                        LineBreakMode="WordWrap"
+                        TextColor="#E65100">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="You must create the database and tables in SQL Server first.&#x0a;" />
+                                <Span Text="Use the same table and column names as SQLite.&#x0a;&#x0a;" />
+                                <Span FontAttributes="Bold" Text="See documentation for SQL scripts." />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

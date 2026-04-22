@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.EmailCampaignPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="📤 Email Campaigns"
+    BackgroundColor="#F6F7FB">
+
+    <Grid>
+        <!-- Virtual Page 1: Template Selection -->
+        <Grid x:Name="Page1Grid" RowDefinitions="Auto,*,Auto" Margin="10,20,10,10">
+            <Border
+                Grid.Row="0"
+                Padding="12"
+                BackgroundColor="LightGray"
+                Stroke="#E6E8EF"
+                StrokeShape="RoundRectangle 16,16,16,16">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="20"
+                    HorizontalOptions="Center"
+                    Text="📧 Step 1: Select Template"
+                    TextColor="#22304A" />
+            </Border>
+
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="16" Spacing="14">
+                    <Border
+                        Padding="16"
+                        BackgroundColor="White"
+                        Stroke="#E6E8EF"
+                        StrokeShape="RoundRectangle 16">
+                        <VerticalStackLayout Spacing="12">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                Text="Available Templates"
+                                TextColor="#22304A" />
+                            <CollectionView
+                                x:Name="TemplateListCollectionView"
+                                HeightRequest="280"
+                                SelectionMode="Single"
+                                SelectionChanged="OnTemplateSelectionChanged">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border
+                                            Margin="0,0,0,8"
+                                            Padding="12,10"
+                                            BackgroundColor="#F7F8FC"
+                                            Stroke="#ECEFF5"
+                                            StrokeShape="RoundRectangle 10">
+                                            <VerticalStackLayout Spacing="2">
+                                                <Label
+                                                    FontAttributes="Bold"
+                                                    FontSize="13"
+                                                    Text="{Binding Name}"
+                                                    TextColor="#1F2937" />
+                                                <Label
+                                                    FontSize="11"
+                                                    Text="{Binding TypeName}"
+                                                    TextColor="#6B7280" />
+                                                <Label
+                                                    FontSize="11"
+                                                    Text="{Binding Subject}"
+                                                    TextColor="#9CA3AF" />
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        Padding="16"
+                        BackgroundColor="White"
+                        Stroke="#E6E8EF"
+                        StrokeShape="RoundRectangle 16">
+                        <VerticalStackLayout Spacing="12">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                Text="👁️ Preview"
+                                TextColor="#22304A" />
+                            <Label
+                                x:Name="PreviewSubjectLabel"
+                                FontAttributes="Bold"
+                                FontSize="15"
+                                TextColor="#1F2937" />
+                            <WebView x:Name="PreviewWebView" HeightRequest="300" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Grid
+                Grid.Row="2"
+                Padding="16"
+                BackgroundColor="White"
+                ColumnDefinitions="*">
+                <Button
+                    BackgroundColor="#512DA8"
+                    Clicked="OnNextToRecipientsClicked"
+                    CornerRadius="14"
+                    FontAttributes="Bold"
+                    HeightRequest="54"
+                    HorizontalOptions="End"
+                    Text="Next →"
+                    TextColor="White"
+                    WidthRequest="200" />
+            </Grid>
+        </Grid>
+
+        <!-- Virtual Page 2: Recipients & Send -->
+        <Grid x:Name="Page2Grid" IsVisible="False" RowDefinitions="Auto,*,Auto">
+            <Border
+                Grid.Row="0"
+                Padding="16"
+                BackgroundColor="White"
+                Stroke="#E6E8EF"
+                StrokeShape="RoundRectangle 0,0,16,16">
+                <Grid ColumnDefinitions="Auto,*">
+                    <Button
+                        BackgroundColor="#ECEFF8"
+                        Clicked="OnBackToTemplatesClicked"
+                        CornerRadius="10"
+                        HorizontalOptions="Start"
+                        Text="← Back"
+                        TextColor="#22304A" />
+                    <Label
+                        Grid.Column="1"
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        HorizontalOptions="Center"
+                        Text="📤 Step 2: Recipients &amp; Send"
+                        TextColor="#22304A"
+                        VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="16" Spacing="14">
+                    <Border
+                        Padding="16"
+                        BackgroundColor="White"
+                        Stroke="#E6E8EF"
+                        StrokeShape="RoundRectangle 16">
+                        <VerticalStackLayout Spacing="12">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                Text="👥 Select Recipients"
+                                TextColor="#22304A" />
+                            <VerticalStackLayout Spacing="4">
+                                <RadioButton
+                                    x:Name="RadioAllCustomers"
+                                    CheckedChanged="OnRecipientRadioChanged"
+                                    Content="All customers"
+                                    GroupName="RecipientType"
+                                    IsChecked="True" />
+                                <RadioButton
+                                    x:Name="RadioActiveReservations"
+                                    CheckedChanged="OnRecipientRadioChanged"
+                                    Content="Customers with active reservations"
+                                    GroupName="RecipientType" />
+                                <RadioButton
+                                    x:Name="RadioPastPeriod"
+                                    CheckedChanged="OnRecipientRadioChanged"
+                                    Content="Past customers by period"
+                                    GroupName="RecipientType" />
+                                <RadioButton
+                                    x:Name="RadioManualGroups"
+                                    CheckedChanged="OnRecipientRadioChanged"
+                                    Content="Manual groups"
+                                    GroupName="RecipientType" />
+                                <RadioButton
+                                    x:Name="RadioSpecificCustomers"
+                                    CheckedChanged="OnRecipientRadioChanged"
+                                    Content="Specific customers"
+                                    GroupName="RecipientType" />
+                            </VerticalStackLayout>
+                            <Grid
+                                x:Name="PastPeriodPanel"
+                                ColumnDefinitions="*,*"
+                                ColumnSpacing="10"
+                                IsVisible="False">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label
+                                        FontSize="12"
+                                        Text="From"
+                                        TextColor="#6B7280" />
+                                    <DatePicker x:Name="PastFromDatePicker" DateSelected="OnRecipientFilterDateChanged" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                    <Label
+                                        FontSize="12"
+                                        Text="To"
+                                        TextColor="#6B7280" />
+                                    <DatePicker x:Name="PastToDatePicker" DateSelected="OnRecipientFilterDateChanged" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        Padding="16"
+                        BackgroundColor="White"
+                        Stroke="#E6E8EF"
+                        StrokeShape="RoundRectangle 16">
+                        <VerticalStackLayout Spacing="12">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="16"
+                                    Text="Recipients"
+                                    TextColor="#22304A" />
+                                <Label
+                                    x:Name="RecipientsCountLabel"
+                                    Grid.Column="1"
+                                    FontAttributes="Bold"
+                                    Text="0 recipients"
+                                    TextColor="#512DA8" />
+                            </Grid>
+
+                            <VerticalStackLayout x:Name="DynamicRecipientsPanel" Spacing="8">
+                                <VerticalStackLayout
+                                    x:Name="GroupsPanel"
+                                    IsVisible="False"
+                                    Spacing="10">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                        <Label
+                                            FontAttributes="Bold"
+                                            Text="Manual recipient groups"
+                                            TextColor="#22304A"
+                                            VerticalOptions="Center" />
+                                        <Button
+                                            Grid.Column="1"
+                                            BackgroundColor="#512DA8"
+                                            Clicked="OnNewGroupClicked"
+                                            CornerRadius="10"
+                                            Text="＋ Νέο Group"
+                                            TextColor="White" />
+                                    </Grid>
+                                    <CollectionView
+                                        x:Name="GroupsCollectionView"
+                                        HeightRequest="200"
+                                        SelectionMode="None">
+                                        <CollectionView.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border
+                                                    Margin="0,0,0,8"
+                                                    Padding="10"
+                                                    BackgroundColor="#FBFCFF"
+                                                    Stroke="#ECEFF5"
+                                                    StrokeShape="RoundRectangle 12">
+                                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                                        <CheckBox
+                                                            CheckedChanged="OnGroupSelectionChanged"
+                                                            IsChecked="{Binding IsSelected}" />
+                                                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                                            <Label
+                                                                FontAttributes="Bold"
+                                                                Text="{Binding GroupName}"
+                                                                TextColor="#1F2937" />
+                                                            <Label
+                                                                FontSize="12"
+                                                                MaxLines="2"
+                                                                Text="{Binding EmailAddresses}"
+                                                                TextColor="#6B7280" />
+                                                        </VerticalStackLayout>
+                                                        <Button
+                                                            Grid.Column="2"
+                                                            BackgroundColor="#FFEBEE"
+                                                            Clicked="OnDeleteGroupClicked"
+                                                            CommandParameter="{Binding}"
+                                                            CornerRadius="10"
+                                                            FontSize="12"
+                                                            Text="Delete"
+                                                            TextColor="#C62828" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </CollectionView.ItemTemplate>
+                                    </CollectionView>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout
+                                    x:Name="SpecificCustomersPanel"
+                                    IsVisible="False"
+                                    Spacing="8">
+                                    <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="10">
+                                        <Button
+                                            BackgroundColor="#E8F5E9"
+                                            Clicked="OnSelectAllCustomersClicked"
+                                            CornerRadius="10"
+                                            Text="Select all"
+                                            TextColor="#2E7D32" />
+                                        <Button
+                                            Grid.Column="1"
+                                            BackgroundColor="#ECEFF8"
+                                            Clicked="OnClearCustomersClicked"
+                                            CornerRadius="10"
+                                            Text="Clear"
+                                            TextColor="#22304A" />
+                                    </Grid>
+                                    <CollectionView
+                                        x:Name="CustomersCollectionView"
+                                        HeightRequest="260"
+                                        SelectionMode="None">
+                                        <CollectionView.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border
+                                                    Margin="0,0,0,8"
+                                                    Padding="10"
+                                                    BackgroundColor="#FBFCFF"
+                                                    Stroke="#ECEFF5"
+                                                    StrokeShape="RoundRectangle 12">
+                                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                                        <CheckBox
+                                                            CheckedChanged="OnCustomerSelectionChanged"
+                                                            IsChecked="{Binding IsSelected}" />
+                                                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                                            <Label
+                                                                FontAttributes="Bold"
+                                                                Text="{Binding Name}"
+                                                                TextColor="#1F2937" />
+                                                            <Label
+                                                                FontSize="12"
+                                                                Text="{Binding Email}"
+                                                                TextColor="#6B7280" />
+                                                        </VerticalStackLayout>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </CollectionView.ItemTemplate>
+                                    </CollectionView>
+                                </VerticalStackLayout>
+
+                                <Label
+                                    x:Name="RecipientSummaryLabel"
+                                    FontSize="14"
+                                    IsVisible="True"
+                                    Text="All customers will receive this email"
+                                    TextColor="#6B7280" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        Padding="16"
+                        BackgroundColor="White"
+                        Stroke="#E6E8EF"
+                        StrokeShape="RoundRectangle 16">
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <Button
+                                BackgroundColor="#EEF2FF"
+                                Clicked="OnSendTestToSenderClicked"
+                                CornerRadius="14"
+                                FontAttributes="Bold"
+                                HeightRequest="54"
+                                Text="🧪 Test (to sender)"
+                                TextColor="#3730A3" />
+                            <Button
+                                Grid.Column="1"
+                                BackgroundColor="#512DA8"
+                                Clicked="OnSendCampaignClicked"
+                                CornerRadius="14"
+                                FontAttributes="Bold"
+                                HeightRequest="54"
+                                Text="📨 Send Campaign"
+                                TextColor="White" />
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+        <!-- Group Popup -->
+        <Grid
+            x:Name="GroupPopupOverlay"
+            Padding="20"
+            BackgroundColor="#80000000"
+            IsVisible="False">
+            <Border
+                Padding="18"
+                BackgroundColor="White"
+                HorizontalOptions="Center"
+                MaximumWidthRequest="520"
+                Stroke="#E6E8EF"
+                StrokeShape="RoundRectangle 18"
+                VerticalOptions="Center">
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="Νέο recipient group"
+                        TextColor="#22304A" />
+                    <Entry
+                        x:Name="GroupNameEntry"
+                        BackgroundColor="#F7F8FC"
+                        Placeholder="Group name" />
+                    <Editor
+                        x:Name="GroupEmailsEditor"
+                        BackgroundColor="#F7F8FC"
+                        HeightRequest="180"
+                        Placeholder="email1@example.com, email2@example.com ή μία διεύθυνση ανά γραμμή" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button
+                            BackgroundColor="#ECEFF8"
+                            Clicked="OnCancelGroupPopupClicked"
+                            CornerRadius="12"
+                            Text="Cancel"
+                            TextColor="#22304A" />
+                        <Button
+                            Grid.Column="1"
+                            BackgroundColor="#512DA8"
+                            Clicked="OnSaveGroupClicked"
+                            CornerRadius="12"
+                            Text="Save Group"
+                            TextColor="White" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

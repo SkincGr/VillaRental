@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VillaRentalApp.ViewModels"
+             xmlns:models="clr-namespace:VillaRentalApp.Models"
+             x:Class="VillaRentalApp.Views.Pages.SearchPage"
+             x:DataType="viewmodels:SearchViewModel"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*">
+        
+        <!-- Search Filters -->
+        <Frame Grid.Row="0" 
+               Padding="15" 
+               Margin="10"
+               CornerRadius="10"
+               HasShadow="True">
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10">
+                
+                <!-- Year -->
+                <Label Grid.Row="0" Text="Έτος" FontAttributes="Bold"/>
+                <Picker Grid.Row="1" 
+                        ItemsSource="{Binding Years}"
+                        SelectedItem="{Binding SelectedYear}"
+                        Title="-- Όλα --"/>
+
+                <!-- Month -->
+                <Label Grid.Row="2" Text="Μήνας" FontAttributes="Bold" Margin="0,10,0,0"/>
+                <Picker Grid.Row="3" 
+                        ItemsSource="{Binding Months}"
+                        SelectedItem="{Binding SelectedMonth}"
+                        Title="-- Όλοι --"/>
+
+                <!-- Platform & Nationality -->
+                <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="Πλατφόρμα" FontAttributes="Bold"/>
+                        <Picker ItemsSource="{Binding Platforms}"
+                               SelectedItem="{Binding SelectedPlatform}"
+                               ItemDisplayBinding="{Binding Name}"
+                               Title="-- Όλες --"/>
+                    </VerticalStackLayout>
+                    
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="Εθνικότητα" FontAttributes="Bold"/>
+                        <Picker ItemsSource="{Binding Nationalities}"
+                               SelectedItem="{Binding SelectedNationality}"
+                               ItemDisplayBinding="{Binding Nationallity}"
+                               Title="-- Όλες --"/>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Search Buttons -->
+                <Grid Grid.Row="5" ColumnDefinitions="*,*,*" ColumnSpacing="10" Margin="0,15,0,0">
+                    <Button Grid.Column="0"
+                            Text="Καθαρισμός" 
+                            Command="{Binding ClearCommand}"
+                            BackgroundColor="LightGray"
+                            TextColor="Black"/>
+                    
+                    <Button Grid.Column="1"
+                            Text="Αναζήτηση" 
+                            Command="{Binding SearchCommand}"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"/>
+
+                    <Button Grid.Column="2"
+                            Text="Ακύρωση" 
+                            Clicked="OnCancelClicked"
+                            BackgroundColor="#D32F2F"
+                            TextColor="White"/>
+                </Grid>
+            </Grid>
+        </Frame>
+
+        <!-- Results -->
+        <CollectionView Grid.Row="1"
+                       ItemsSource="{Binding Results}"
+                       EmptyView="Κάντε αναζήτηση για να δείτε αποτελέσματα"
+                       Margin="10,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ReservationDisplayItem">
+                    <Frame Padding="15" 
+                           Margin="5"
+                           CornerRadius="10"
+                           HasShadow="True">
+                        <Grid RowDefinitions="Auto,Auto,Auto" 
+                              ColumnDefinitions="*,Auto">
+                            
+                            <!-- Customer & House -->
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding CustomerName}" 
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}"/>
+                            
+                            <Label Grid.Row="0" Grid.Column="1"
+                                   Text="{Binding MonthYear}" 
+                                   FontSize="12"
+                                   TextColor="Gray"/>
+                            
+                            <!-- Date Range -->
+                            <Label Grid.Row="1" Grid.ColumnSpan="2"
+                                   Text="{Binding Reservation.DateRange}" 
+                                   FontSize="14"
+                                   FontAttributes="Italic"
+                                   Margin="0,5,0,0"/>
+                            
+                            <!-- Platform, Nationality & Fee -->
+                            <Grid Grid.Row="2" Grid.ColumnSpan="2"
+                                  ColumnDefinitions="*,Auto"
+                                  Margin="0,5,0,0">
+                                <Label Grid.Column="0"
+                                       Text="{Binding DetailInfo}" 
+                                       FontSize="12"
+                                       TextColor="Gray"/>
+                                <Label Grid.Column="1"
+                                       Text="{Binding Reservation.Fee, StringFormat='{0:C}'}" 
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="Green"/>
+                            </Grid>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Loading Indicator -->
+        <ActivityIndicator Grid.Row="1"
+                          IsRunning="{Binding IsBusy}" 
+                          IsVisible="{Binding IsBusy}"
+                          Color="{StaticResource Primary}"
+                          HeightRequest="50"
+                          VerticalOptions="Center"/>
+    </Grid>
+</ContentPage>

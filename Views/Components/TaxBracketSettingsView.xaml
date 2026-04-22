@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VillaRentalApp.ViewModels"
+             xmlns:models="clr-namespace:VillaRentalApp.Models"
+             x:Class="VillaRentalApp.Views.Components.TaxBracketSettingsView"
+             x:DataType="viewmodels:TaxBracketViewModel">
+
+    <Frame BackgroundColor="White"
+           Padding="20"
+           Margin="10"
+           CornerRadius="10"
+           HasShadow="True">
+        <VerticalStackLayout Spacing="15">
+
+            <!-- Header -->
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <Label Grid.Column="0"
+                       Text="💰 Κλιμακωτός Φόρος"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}"/>
+                <Button Grid.Column="1"
+                        Text="📊 Test"
+                        Command="{Binding CalculateSampleTaxCommand}"
+                        BackgroundColor="#2196F3"
+                        TextColor="White"
+                        Padding="10,5"
+                        Margin="0,0,5,0"
+                        FontSize="12"/>
+                <Button Grid.Column="2"
+                        Text="+ Νέο"
+                        Command="{Binding AddBracketCommand}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        Padding="10,5"
+                        FontSize="12"/>
+            </Grid>
+
+            <!-- Quick Actions -->
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="📋 Default Brackets"
+                        Command="{Binding CreateDefaultBracketsCommand}"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        FontSize="12"
+                        Padding="12,6"/>
+                <Label Text="(Greek 2024-2025)"
+                       VerticalOptions="Center"
+                       FontSize="11"
+                       TextColor="Gray"/>
+            </HorizontalStackLayout>
+
+            <!-- Edit Form -->
+            <Frame IsVisible="{Binding IsEditing}"
+                   BackgroundColor="#FFF3E0"
+                   BorderColor="#FF9800"
+                   Padding="15"
+                   CornerRadius="10">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="✏️ Κλίμακα Φόρου"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#E65100"/>
+
+                    <!-- Year -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Ισχύει από Έτος *" FontSize="12" TextColor="Gray"/>
+                        <Entry Text="{Binding ValidFromYear}"
+                               Keyboard="Numeric"
+                               BackgroundColor="White"/>
+                    </VerticalStackLayout>
+
+                    <!-- Upper Limit -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Ανώτατο Όριο (€) *" FontSize="12" TextColor="Gray"/>
+                        <Entry Text="{Binding UpperLimit}"
+                               Placeholder="10000"
+                               Keyboard="Numeric"
+                               BackgroundColor="White"/>
+                        <Label Text="Π.χ. 10000 = οι πρώτες €10,000" FontSize="10" TextColor="Gray"/>
+                    </VerticalStackLayout>
+
+                    <!-- Tax Rate -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Συντελεστής Φόρου (%) *" FontSize="12" TextColor="Gray"/>
+                        <Entry Text="{Binding TaxRate}"
+                               Placeholder="15"
+                               Keyboard="Numeric"
+                               BackgroundColor="White"/>
+                    </VerticalStackLayout>
+
+                    <!-- Example -->
+                    <Frame BackgroundColor="#E3F2FD" Padding="10" CornerRadius="5">
+                        <Label FontSize="10" TextColor="#1565C0">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Παράδειγμα: Εάν δώσεις (10000, 15%), (20000, 25%)&#x0a;"/>
+                                    <Span Text="• Πρώτες €10,000 → 15%&#x0a;"/>
+                                    <Span Text="• €10,000-€20,000 → 25%&#x0a;"/>
+                                    <Span Text="• €20,000+ → 25% (τελευταία κλίμακα)"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </Frame>
+
+                    <!-- Buttons -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,5,0,0">
+                        <Button Grid.Column="0"
+                                Text="💾 Αποθήκευση"
+                                Command="{Binding SaveBracketCommand}"
+                                BackgroundColor="#4CAF50"
+                                TextColor="White"/>
+                        <Button Grid.Column="1"
+                                Text="✖ Ακύρωση"
+                                Command="{Binding CancelEditCommand}"
+                                BackgroundColor="#F44336"
+                                TextColor="White"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Tax Brackets List -->
+            <CollectionView ItemsSource="{Binding TaxBrackets}"
+                           EmptyView="Δεν υπάρχουν κλίμακες φόρου. Πατήστε '+ Νέο' ή 'Default Brackets'">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:TaxBracket">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Delete"
+                                              BackgroundColor="#F44336"
+                                              Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:TaxBracketViewModel}}, Path=DeleteBracketCommand}"
+                                              CommandParameter="{Binding .}"/>
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Frame Padding="12"
+                                   Margin="0,5"
+                                   CornerRadius="8"
+                                   HasShadow="False"
+                                   BackgroundColor="#F5F5F5">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:TaxBracketViewModel}}, Path=EditBracketCommand}"
+                                                         CommandParameter="{Binding .}"/>
+                                </Frame.GestureRecognizers>
+
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                                    <!-- Bracket Summary -->
+                                    <Label Grid.Row="0" Grid.Column="0"
+                                           Text="{Binding Summary}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"/>
+
+                                    <!-- Tax Rate -->
+                                    <Frame Grid.Row="0" Grid.Column="1"
+                                           BackgroundColor="#4CAF50"
+                                           Padding="8,4"
+                                           CornerRadius="5"
+                                           HasShadow="False">
+                                        <Label TextColor="White"
+                                               FontSize="14"
+                                               FontAttributes="Bold">
+                                            <Label.Text>
+                                                <MultiBinding StringFormat="{}{0}%">
+                                                    <Binding Path="TaxRate"/>
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+                                    </Frame>
+
+                                    <!-- Year Info -->
+                                    <Label Grid.Row="1" Grid.Column="0"
+                                           FontSize="12"
+                                           TextColor="Gray"
+                                           Margin="0,4,0,0">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="Από έτος: "/>
+                                                <Span Text="{Binding ValidFromYear}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <!-- Edit Icon -->
+                                    <Label Grid.Row="1" Grid.Column="1"
+                                           Text="✏️"
+                                           FontSize="16"
+                                           VerticalOptions="Center"/>
+
+                                    <!-- Example Calculation -->
+                                    <Label Grid.Row="2" Grid.ColumnSpan="2"
+                                           FontSize="11"
+                                           TextColor="#666"
+                                           Margin="0,4,0,0">
+                                        <Label.Text>
+                                            <MultiBinding StringFormat="Π.χ. €10,000 → φόρος €{0:N0}">
+                                                <Binding Path="TaxRate" Converter="{StaticResource TaxCalculationConverter}" ConverterParameter="10000"/>
+                                            </MultiBinding>
+                                        </Label.Text>
+                                    </Label>
+                                </Grid>
+                            </Frame>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Info -->
+            <Frame BackgroundColor="#E3F2FD"
+                   BorderColor="#2196F3"
+                   Padding="12"
+                   CornerRadius="8">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="ℹ️ Πληροφορίες"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#1976D2"/>
+                    <Label TextColor="#1565C0" FontSize="11" LineBreakMode="WordWrap">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="• Ο φόρος υπολογίζεται κλιμακωτά (progressive)&#x0a;"/>
+                                <Span Text="• Κάθε κλίμακα ισχύει για συγκεκριμένα έτη&#x0a;"/>
+                                <Span Text="• Tap για επεξεργασία, Swipe για διαγραφή&#x0a;"/>
+                                <Span Text="• Test: Δοκιμή υπολογισμού φόρου"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </Frame>
+</ContentView>

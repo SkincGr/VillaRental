@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VillaRentalApp.Views.Pages.EmailPage"
+             Title="📧 Email Customers">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="20">
+
+            <!-- Header -->
+            <Label Text="📧 Send Emails to Customers"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <!-- Email Type Selection -->
+            <Frame BackgroundColor="White" 
+                   BorderColor="{StaticResource Gray200}"
+                   Padding="20"
+                   CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="📨 Email Type"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"/>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                x:Name="InformationalBtn"
+                                Text="📋 Ενημερωτικά"
+                                Clicked="OnEmailTypeClicked"
+                                BackgroundColor="#2196F3"
+                                TextColor="White"/>
+                        
+                        <Button Grid.Column="1"
+                                x:Name="PromotionalBtn"
+                                Text="🎉 Προωθητικά"
+                                Clicked="OnEmailTypeClicked"
+                                BackgroundColor="#4CAF50"
+                                TextColor="White"/>
+                    </Grid>
+
+                    <Label x:Name="EmailTypeLabel"
+                           Text="Select email type"
+                           FontSize="12"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Recipients -->
+            <Frame BackgroundColor="White" 
+                   BorderColor="{StaticResource Gray200}"
+                   Padding="20"
+                   CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="👥 Recipients"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"/>
+
+                    <Picker x:Name="RecipientsPicker"
+                            Title="Select recipients"
+                            SelectedIndexChanged="OnRecipientsChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>All Customers</x:String>
+                                <x:String>Customers with Active Reservations</x:String>
+                                <x:String>Past Customers (Last Year)</x:String>
+                                <x:String>Select Specific Customers</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Label x:Name="RecipientsCountLabel"
+                           Text="Recipients: 0"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Email Content -->
+            <Frame BackgroundColor="White" 
+                   BorderColor="{StaticResource Gray200}"
+                   Padding="20"
+                   CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="✉️ Email Content"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"/>
+
+                    <Entry x:Name="SubjectEntry"
+                           Placeholder="Email Subject"
+                           FontSize="16"/>
+
+                    <Editor x:Name="MessageEditor"
+                            Placeholder="Email Message (supports HTML)"
+                            HeightRequest="200"
+                            FontSize="14"/>
+
+                    <Label Text="💡 Tip: Use {CustomerName} for personalization"
+                           FontSize="12"
+                           TextColor="Gray"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Templates -->
+            <Frame BackgroundColor="#E3F2FD" 
+                   BorderColor="#2196F3"
+                   Padding="15"
+                   CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📝 Quick Templates"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#1976D2"/>
+                    
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <Button Grid.Row="0" Grid.Column="0"
+                                Text="Welcome"
+                                Clicked="OnTemplateClicked"
+                                BackgroundColor="#2196F3"
+                                TextColor="White"
+                                FontSize="12"/>
+                        <Button Grid.Row="0" Grid.Column="1"
+                                Text="Reminder"
+                                Clicked="OnTemplateClicked"
+                                BackgroundColor="#2196F3"
+                                TextColor="White"
+                                FontSize="12"/>
+                        <Button Grid.Row="1" Grid.Column="0"
+                                Text="Thank You"
+                                Clicked="OnTemplateClicked"
+                                BackgroundColor="#2196F3"
+                                TextColor="White"
+                                FontSize="12"/>
+                        <Button Grid.Row="1" Grid.Column="1"
+                                Text="Special Offer"
+                                Clicked="OnTemplateClicked"
+                                BackgroundColor="#4CAF50"
+                                TextColor="White"
+                                FontSize="12"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Send Button -->
+            <Button Text="📤 Send Emails"
+                    Clicked="OnSendEmailsClicked"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    Padding="15"/>
+
+            <!-- Info -->
+            <Frame BackgroundColor="#FFF3E0" 
+                   BorderColor="#FF9800"
+                   Padding="15"
+                   CornerRadius="10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="ℹ️ Email Service"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#E65100"/>
+                    <Label TextColor="#E65100" LineBreakMode="WordWrap" FontSize="12">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="This will open your default email client with the message.&#x0a;"/>
+                                <Span Text="For bulk emails, consider using an email service API.&#x0a;"/>
+                                <Span Text="Features: Personalization, Templates, Recipient filtering"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

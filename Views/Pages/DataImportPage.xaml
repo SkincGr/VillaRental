@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VillaRentalApp.Views.Pages.DataImportPage"
+             Title="Import Data">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="20">
+
+            <!-- Header -->
+            <Label Text="📊 Import Data from Excel"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Import reservations, customers, platforms, and nationalities from an Excel file"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+
+            <!-- Instructions -->
+            <Frame BackgroundColor="#E3F2FD" 
+                   BorderColor="#90CAF9"
+                   Padding="15"
+                   CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📝 Instructions"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#1976D2"/>
+                    <Label TextColor="#1976D2" LineBreakMode="WordWrap">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="1. Transfer DataAll.xlsx to your device"/>
+                                <Span Text="&#x0a;   • Email it to yourself"/>
+                                <Span Text="&#x0a;   • Upload to Google Drive/Dropbox"/>
+                                <Span Text="&#x0a;   • Copy via USB cable"/>
+                                <Span Text="&#x0a;   • Download from cloud storage"/>
+                                <Span Text="&#x0a;&#x0a;2. Click 'Choose Excel File' button below"/>
+                                <Span Text="&#x0a;&#x0a;3. Select DataAll.xlsx from your files"/>
+                                <Span Text="&#x0a;&#x0a;4. Click 'Import Data' button"/>
+                                <Span Text="&#x0a;&#x0a;5. Wait for completion (5-10 seconds)"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- File Path -->
+            <Frame BackgroundColor="White" 
+                   BorderColor="{StaticResource Gray200}"
+                   Padding="15"
+                   CornerRadius="10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Selected File:"
+                           FontSize="14"
+                           FontAttributes="Bold"/>
+                    <Label x:Name="FilePathLabel"
+                           Text="No file selected"
+                           FontSize="12"
+                           TextColor="Gray"
+                           LineBreakMode="TailTruncation"/>
+                    <Button Text="📁 Choose Excel File"
+                            Clicked="OnChooseFileClicked"
+                            BackgroundColor="#4CAF50"
+                            TextColor="White"
+                            Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Import Button -->
+            <Button Text="📥 Import Data"
+                    Clicked="OnImportClicked"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    Padding="15"
+                    CornerRadius="10"/>
+
+            <!-- Progress -->
+            <Frame x:Name="ProgressFrame"
+                   IsVisible="False"
+                   BackgroundColor="#FFF3E0"
+                   BorderColor="#FFB74D"
+                   Padding="15"
+                   CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <ActivityIndicator IsRunning="True"
+                                     Color="{StaticResource Primary}"
+                                     HeightRequest="40"/>
+                    <Label x:Name="ProgressLabel"
+                           Text="Importing..."
+                           FontSize="14"
+                           HorizontalOptions="Center"
+                           TextColor="#E65100"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Results -->
+            <Frame x:Name="ResultsFrame"
+                   IsVisible="False"
+                   Padding="15"
+                   CornerRadius="10">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="ResultsTitleLabel"
+                           FontSize="18"
+                           FontAttributes="Bold"/>
+                    
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Nationalities:" FontSize="14"/>
+                        <Label Grid.Row="0" Grid.Column="1" x:Name="NationalitiesLabel" Text="0" FontSize="14" FontAttributes="Bold"/>
+                        
+                        <Label Grid.Row="1" Grid.Column="0" Text="Platforms:" FontSize="14"/>
+                        <Label Grid.Row="1" Grid.Column="1" x:Name="PlatformsLabel" Text="0" FontSize="14" FontAttributes="Bold"/>
+                        
+                        <Label Grid.Row="2" Grid.Column="0" Text="Customers:" FontSize="14"/>
+                        <Label Grid.Row="2" Grid.Column="1" x:Name="CustomersLabel" Text="0" FontSize="14" FontAttributes="Bold"/>
+                        
+                        <Label Grid.Row="3" Grid.Column="0" Text="Reservations:" FontSize="14"/>
+                        <Label Grid.Row="3" Grid.Column="1" x:Name="ReservationsLabel" Text="0" FontSize="14" FontAttributes="Bold"/>
+                        
+                        <Label Grid.Row="4" Grid.Column="0" Text="Synced to Appwrite:" FontSize="14"/>
+                        <Label Grid.Row="4" Grid.Column="1" x:Name="SyncLabel" Text="No" FontSize="14" FontAttributes="Bold"/>
+                    </Grid>
+
+                    <Label x:Name="ErrorsLabel"
+                           IsVisible="False"
+                           TextColor="#C62828"
+                           FontSize="12"
+                           LineBreakMode="WordWrap"/>
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

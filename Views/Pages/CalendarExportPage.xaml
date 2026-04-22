@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.CalendarExportPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="this"
+    Title="Calendar Export">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+            <!-- Header -->
+            <Label
+                FontAttributes="Bold"
+                FontSize="24"
+                HorizontalOptions="Center"
+                Text="📅 Export to Calendar"
+                TextColor="{StaticResource Primary}" />
+
+            <!-- Date Range Selection -->
+            <Frame
+                Padding="15"
+                BackgroundColor="#E3F2FD"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="📆 Date Range:" />
+                    
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0" Spacing="5">
+                            <Label Text="From Date:" FontSize="14" />
+                            <DatePicker
+                                x:Name="FromDatePicker"
+                                Format="dd MMM yyyy"
+                                DateSelected="OnDateRangeChanged" />
+                        </VerticalStackLayout>
+                        
+                        <VerticalStackLayout Grid.Column="1" Spacing="5">
+                            <Label Text="To Date:" FontSize="14" />
+                            <DatePicker
+                                x:Name="ToDatePicker"
+                                Format="dd MMM yyyy"
+                                DateSelected="OnDateRangeChanged" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    
+                    <Label
+                        x:Name="ReservationsCountLabel"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        HorizontalOptions="Center"
+                        Text="0 reservations found"
+                        TextColor="{StaticResource Primary}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Export Mode Selection -->
+            <Frame
+                Padding="15"
+                BackgroundColor="#FFF3E0"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="📋 Export Mode:" />
+                    
+                    <VerticalStackLayout Spacing="10">
+                        <HorizontalStackLayout Spacing="10">
+                            <RadioButton
+                                x:Name="SingleEventMode"
+                                GroupName="ExportMode"
+                                IsChecked="True"
+                                CheckedChanged="OnExportModeChanged" />
+                            <VerticalStackLayout Spacing="3">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Text="Single Event per Reservation"
+                                    VerticalOptions="Center" />
+                                <Label
+                                    FontSize="12"
+                                    Text="One calendar entry with check-in/check-out dates"
+                                    TextColor="#666" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                        
+                        <HorizontalStackLayout Spacing="10">
+                            <RadioButton
+                                x:Name="DailyEventMode"
+                                GroupName="ExportMode"
+                                CheckedChanged="OnExportModeChanged" />
+                            <VerticalStackLayout Spacing="3">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Text="Daily Events"
+                                    VerticalOptions="Center" />
+                                <Label
+                                    FontSize="12"
+                                    Text="One calendar entry for each day of the stay"
+                                    TextColor="#666" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                    
+                    <Label
+                        x:Name="ExportModeDescription"
+                        FontSize="12"
+                        TextColor="#999"
+                        Text="💡 Single Event: Better for overview | Daily Events: Better for daily planning" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Fields Selection -->
+            <Frame
+                Padding="15"
+                BackgroundColor="#E8F5E9"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="📝 Include Fields:" />
+                    
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10"   RowDefinitions="*,*,*"     RowSpacing="10">
+                        <!-- Row 0 -->
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="10">
+                            <CheckBox x:Name="CheckCustomerName" IsChecked="True" />
+                            <Label Text="Customer Name" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="10">
+                            <CheckBox x:Name="CheckPlatform" IsChecked="True" />
+                            <Label Text="Platform" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        
+                        <!-- Row 1 -->
+                        <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Spacing="10">
+                            <CheckBox x:Name="CheckPrice" IsChecked="True" />
+                            <Label Text="Price" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        
+                        <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="10">
+                            <CheckBox x:Name="CheckGuests" IsChecked="True" />
+                            <Label Text="Guests (Adults/Kids)" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        
+                        <!-- Row 2 -->
+                        <HorizontalStackLayout Grid.Row="2" Grid.Column="0" Spacing="10">
+                            <CheckBox x:Name="CheckNationality" IsChecked="True" />
+                            <Label Text="Nationality" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        
+                        <HorizontalStackLayout Grid.Row="2" Grid.Column="1" Spacing="10">
+                            <CheckBox x:Name="CheckNights" IsChecked="True" />
+                            <Label Text="Number of Nights" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Grid>
+                    
+                    <Button
+                        Clicked="OnSelectAllFields"
+                        CornerRadius="8"
+                        FontSize="12"
+                        HeightRequest="35"
+                        Text="✓ Select All" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Preview Section -->
+            <Frame
+                Padding="15"
+                BackgroundColor="#F3E5F5"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="👁️ Event Preview:" />
+                    
+                    <Button
+                        Clicked="OnGeneratePreview"
+                        CornerRadius="8"
+                        FontSize="14"
+                        HeightRequest="40"
+                        Text="🔄 Generate Preview" />
+                    
+                    <ScrollView MaximumHeightRequest="200">
+                        <Label
+                            x:Name="PreviewLabel"
+                            FontFamily="Courier"
+                            FontSize="12"
+                            Text="Click 'Generate Preview' to see how events will look"
+                            TextColor="#666" />
+                    </ScrollView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Export Button -->
+            <Button
+                BackgroundColor="{StaticResource Primary}"
+                Clicked="OnExportClicked"
+                CornerRadius="10"
+                FontAttributes="Bold"
+                FontSize="18"
+                HeightRequest="55"
+                Text="📤 Export ICS File"
+                TextColor="White" />
+            
+            <Label
+                FontSize="12"
+                HorizontalOptions="Center"
+                Text="ICS files can be imported to Google Calendar, Outlook, Apple Calendar, etc."
+                TextColor="#999" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

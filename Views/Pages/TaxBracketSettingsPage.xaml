@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.TaxBracketSettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="this"
+    Title="Tax Bracket Settings" >
+    <Grid>
+        <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+            <!-- Header -->
+            <Frame
+                Padding="20"
+               
+                 BackgroundColor="{StaticResource Primary}"
+                CornerRadius="10"
+                HasShadow="True">
+                <VerticalStackLayout Spacing="5">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="28"
+                        HorizontalOptions="Center"
+                        Text="⚖️ Tax Brackets"
+                        TextColor="White" />
+                    <Label
+                        FontSize="14"
+                        HorizontalOptions="Center"
+                        Text="Progressive Tax Rate Configuration"
+                        TextColor="White" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Year Selection Buttons -->
+            <Frame
+                Padding="15"
+                BackgroundColor="#F5F5F5"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="📅 Select Tax Year:" />
+                    
+                    <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                        <HorizontalStackLayout
+                            x:Name="YearButtonsContainer"
+                            Spacing="10" />
+                    </ScrollView>
+                    
+                    <Label
+                        x:Name="SelectedYearLabel"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        HorizontalOptions="Center"
+                        Text="Year: 2024"
+                        TextColor="{StaticResource Primary}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Add New Year Button -->
+            <Button
+                Clicked="OnAddNewYearClicked"
+                CornerRadius="8"
+                FontAttributes="Bold"
+                FontSize="14"
+                HeightRequest="45"
+                Text="➕ Add New Tax Year"
+                BackgroundColor="#4CAF50"
+                TextColor="White" />
+
+            <!-- Tax Brackets List -->
+            <Frame
+                Padding="15"
+                BackgroundColor="White"
+                CornerRadius="10"
+                HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            Text="📊 Tax Brackets"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Start" />
+                        
+                        <Button
+                            Clicked="OnAddBracketClicked"
+                            CornerRadius="6"
+                            FontSize="12"
+                            HeightRequest="35"
+                            WidthRequest="100"
+                            Text="➕ Add"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            HorizontalOptions="End" />
+                    </HorizontalStackLayout>
+                    
+                    <!-- Brackets Collection View -->
+                    <CollectionView
+                        x:Name="BracketsCollectionView"
+                        SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame
+                                    Padding="15"
+                                    Margin="0,5"
+                                    BackgroundColor="#F9F9F9"
+                                    CornerRadius="8"
+                                    HasShadow="False"
+                                    BorderColor="#E0E0E0">
+                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="8">
+                                        
+                                        <!-- Bracket Name -->
+                                        <Label
+                                            Grid.Row="0"
+                                            Grid.Column="0"
+                                            FontAttributes="Bold"
+                                            FontSize="16"
+                                            Text="{Binding BracketName}"
+                                            TextColor="{StaticResource Primary}" />
+                                        
+                                        <!-- Rate Badge -->
+                                        <Frame
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Padding="10,5"
+                                            BackgroundColor="{Binding RateColor}"
+                                            CornerRadius="6"
+                                            HasShadow="False"
+                                            HorizontalOptions="End">
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="14"
+                                                Text="{Binding RateFormatted}"
+                                                TextColor="White" />
+                                        </Frame>
+                                        
+                                        <!-- Income Range -->
+                                        <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Spacing="5">
+                                            <Label
+                                                FontSize="14"
+                                                Text="💰 Range:"
+                                                TextColor="#666" />
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="14"
+                                                Text="{Binding RangeFormatted}"
+                                                TextColor="#333" />
+                                        </HorizontalStackLayout>
+                                        
+                                        <!-- Action Buttons -->
+                                        <HorizontalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Spacing="10">
+                                            <Button
+                                                Clicked="OnEditBracketClicked"
+                                                CornerRadius="6"
+                                                FontSize="12"
+                                                HeightRequest="32"
+                                                WidthRequest="70"
+                                                Text="✏️ Edit"
+                                                BackgroundColor="#2196F3"
+                                                TextColor="White"
+                                                CommandParameter="{Binding .}" />
+                                            
+                                            <Button
+                                                Clicked="OnDeleteBracketClicked"
+                                                CornerRadius="6"
+                                                FontSize="12"
+                                                HeightRequest="32"
+                                                WidthRequest="80"
+                                                Text="🗑️ Delete"
+                                                BackgroundColor="#F44336"
+                                                TextColor="White"
+                                                CommandParameter="{Binding .}" />
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    
+                    <!-- No Data Message -->
+                    <Label
+                        x:Name="NoBracketsLabel"
+                        Margin="20"
+                        FontSize="14"
+                        HorizontalOptions="Center"
+                        IsVisible="False"
+                        Text="No tax brackets for this year. Click 'Add' to create one."
+                        TextColor="#666" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Info/Legend -->
+            <Frame
+                Padding="15"
+                BackgroundColor="#E3F2FD"
+                CornerRadius="8">
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        Text="💡 How It Works:" />
+                    <Label FontSize="12" TextColor="#666" Text="• Tax is calculated progressively through each bracket" />
+                    <Label FontSize="12" TextColor="#666" Text="• Each bracket applies only to income within its range" />
+                    <Label FontSize="12" TextColor="#666" Text="• Lower income is taxed at lower rates first" />
+                    <Label FontSize="12" TextColor="#666" Text="• Use MinIncome = 0 for the first bracket" />
+                    <Label FontSize="12" TextColor="#666" Text="• Leave MaxIncome empty for the top bracket (unlimited)" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+    <!-- Add/Edit Bracket Popup -->
+    <Grid
+        x:Name="BracketPopup"
+        IsVisible="False"
+        BackgroundColor="#80000000">
+        
+        <Frame
+            Padding="0"
+            BackgroundColor="White"
+            CornerRadius="15"
+            HasShadow="True"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            WidthRequest="350">
+            
+            <VerticalStackLayout Spacing="0">
+                <!-- Popup Header -->
+                <Grid
+                    Padding="20,15"
+                    BackgroundColor="{StaticResource Primary}"
+                    ColumnDefinitions="*,Auto">
+                    <Label
+                        x:Name="PopupTitle"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="Add Tax Bracket"
+                        TextColor="White"
+                        VerticalOptions="Center" />
+                    <Button
+                        Grid.Column="1"
+                        Clicked="OnCloseBracketPopup"
+                        CornerRadius="15"
+                        FontSize="18"
+                        HeightRequest="30"
+                        WidthRequest="30"
+                        Text="✕"
+                        BackgroundColor="Transparent"
+                        TextColor="White" />
+                </Grid>
+                
+                <!-- Popup Content -->
+                <VerticalStackLayout Padding="20" Spacing="15">
+                    
+                    <!-- Bracket Name -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Bracket Name:" FontSize="14" FontAttributes="Bold" />
+                        <Entry
+                            x:Name="PopupBracketName"
+                            Placeholder="e.g., 0-10K, 10K-20K, 20K+"
+                            FontSize="14" />
+                    </VerticalStackLayout>
+                    
+                    <!-- Min Income -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Minimum Income (€):" FontSize="14" FontAttributes="Bold" />
+                        <Entry
+                            x:Name="PopupMinIncome"
+                            Keyboard="Numeric"
+                            Placeholder="0"
+                            FontSize="14" />
+                    </VerticalStackLayout>
+                    
+                    <!-- Max Income -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Maximum Income (€):" FontSize="14" FontAttributes="Bold" />
+                        <Entry
+                            x:Name="PopupMaxIncome"
+                            Keyboard="Numeric"
+                            Placeholder="Leave empty for unlimited"
+                            FontSize="14" />
+                        <Label Text="💡 Leave empty for top bracket (no limit)" FontSize="11" TextColor="#666" />
+                    </VerticalStackLayout>
+                    
+                    <!-- Tax Rate -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Tax Rate (%):" FontSize="14" FontAttributes="Bold" />
+                        <Entry
+                            x:Name="PopupRate"
+                            Keyboard="Numeric"
+                            Placeholder="e.g., 9, 22, 28, 36"
+                            FontSize="14" />
+                    </VerticalStackLayout>
+                    
+                    <!-- Action Buttons -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                        <Button
+                            Grid.Column="0"
+                            Clicked="OnCloseBracketPopup"
+                            CornerRadius="8"
+                            FontSize="14"
+                            HeightRequest="45"
+                            Text="Cancel"
+                            BackgroundColor="#E0E0E0"
+                            TextColor="#333" />
+                        <Button
+                            Grid.Column="1"
+                            Clicked="OnSaveBracketClicked"
+                            CornerRadius="8"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            HeightRequest="45"
+                            Text="💾 Save"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White" />
+                    </Grid>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+    </Grid>
+</ContentPage>

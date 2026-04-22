@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VillaRentalApp.Views.Components.ICalendarExportView">
+
+    <Frame BackgroundColor="White"
+           Padding="20"
+           Margin="10"
+           CornerRadius="10"
+           HasShadow="True">
+        <VerticalStackLayout Spacing="15">
+
+            <!-- Header -->
+            <Label Text="📅 Calendar Export"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"/>
+
+            <!-- Description -->
+            <Label FontSize="14" TextColor="Gray" LineBreakMode="WordWrap">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Εξαγωγή κρατήσεων ως .ics αρχείο&#x0a;"/>
+                        <Span Text="📱 Android → Google Calendar&#x0a;"/>
+                        <Span Text="🍎 iPhone → iCloud Calendar&#x0a;"/>
+                        <Span Text="💻 Windows/Mac → Outlook/Calendar"/>
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <!-- Export Button -->
+            <Button x:Name="ExportButton"
+                    Text="📤 Export &amp; Share Calendar"
+                    Clicked="OnExportClicked"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    FontSize="16"
+                    Padding="15"/>
+
+            <!-- Status Frame -->
+            <Frame x:Name="StatusFrame"
+                   BackgroundColor="#F5F5F5"
+                   Padding="12"
+                   CornerRadius="8"
+                   IsVisible="False">
+                <VerticalStackLayout Spacing="5">
+                    <Label x:Name="StatusLabel"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <Label x:Name="StatusDetailLabel"
+                           FontSize="12"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- How it Works -->
+            <Frame BackgroundColor="#E8F5E9"
+                   BorderColor="#4CAF50"
+                   Padding="12"
+                   CornerRadius="8">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="ℹ️ Πώς Λειτουργεί"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#2E7D32"/>
+                    <Label TextColor="#2E7D32" FontSize="11" LineBreakMode="WordWrap">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="1. Κάνε click 'Export &amp; Share'&#x0a;"/>
+                                <Span Text="2. Επίλεξε όπου θέλεις να στείλεις το αρχείο&#x0a;"/>
+                                <Span Text="3. Άνοιξε το .ics αρχείο&#x0a;"/>
+                                <Span Text="4. Εισαγωγή στο Google Calendar / iPhone Calendar&#x0a;"/>
+                                <Span Text="5. ✅ Όλες οι κρατήσεις στο ημερολόγιο σου!"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Advantages -->
+            <Frame BackgroundColor="#E3F2FD"
+                   BorderColor="#2196F3"
+                   Padding="12"
+                   CornerRadius="8">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="✅ Πλεονεκτήματα"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#1565C0"/>
+                    <Label TextColor="#1565C0" FontSize="11" LineBreakMode="WordWrap">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="• Universal: Δουλεύει σε ΟΛΑ τα ημερολόγια&#x0a;"/>
+                                <Span Text="• No Permissions: Δεν χρειάζονται δικαιώματα&#x0a;"/>
+                                <Span Text="• Cross-Platform: Android, iOS, Windows, Mac&#x0a;"/>
+                                <Span Text="• Offline: Δουλεύει χωρίς internet&#x0a;"/>
+                                <Span Text="• Standard: iCalendar (.ics) = industry standard"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Supported Apps -->
+            <Frame BackgroundColor="#FFF3E0"
+                   BorderColor="#FF9800"
+                   Padding="12"
+                   CornerRadius="8">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="📱 Supported Apps"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#E65100"/>
+                    <Label TextColor="#E65100" FontSize="11" LineBreakMode="WordWrap">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="• Google Calendar (Android, web)&#x0a;"/>
+                                <Span Text="• iPhone/iPad Calendar (iCloud)&#x0a;"/>
+                                <Span Text="• Outlook (Windows, Mac, web)&#x0a;"/>
+                                <Span Text="• Apple Calendar (Mac)&#x0a;"/>
+                                <Span Text="• Thunderbird, Yahoo Calendar, και άλλα"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </Frame>
+</ContentView>

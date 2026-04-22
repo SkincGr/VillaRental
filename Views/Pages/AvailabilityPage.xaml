@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VillaRentalApp.Views.Pages.AvailabilityPage"
+             Title="Availability">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+        
+        <!-- Year Selection -->
+        <Grid Grid.Row="0" 
+              BackgroundColor="{StaticResource Primary}"
+              Padding="5,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="60"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="60"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Text="◀"
+                    Clicked="OnPreviousYearClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    FontSize="20"/>
+
+            <Label Grid.Column="1"
+                   x:Name="YearLabel"
+                   Text="2026"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+            <Button Grid.Column="2"
+                    Text="▶"
+                    Clicked="OnNextYearClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    FontSize="20"/>
+        </Grid>
+
+        <!-- Summary Cards -->
+        <Grid Grid.Row="1" 
+              Padding="10"
+              ColumnDefinitions="*,*,*"
+              ColumnSpacing="8">
+            
+            <Frame Grid.Column="0" BackgroundColor="#E8F5E9" Padding="10" CornerRadius="8" HasShadow="False">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="📊 Σύνολο" FontSize="11" TextColor="Gray" HorizontalOptions="Center"/>
+                    <Label x:Name="TotalDaysLabel" Text="0" FontSize="20" FontAttributes="Bold" TextColor="#2E7D32" HorizontalOptions="Center"/>
+                    <Label Text="Ημέρες" FontSize="10" TextColor="Gray" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Grid.Column="1" BackgroundColor="#E3F2FD" Padding="10" CornerRadius="8" HasShadow="False">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="✅ Κενά" FontSize="11" TextColor="Gray" HorizontalOptions="Center"/>
+                    <Label x:Name="AvailableDaysLabel" Text="0" FontSize="20" FontAttributes="Bold" TextColor="#1976D2" HorizontalOptions="Center"/>
+                    <Label Text="Ημέρες" FontSize="10" TextColor="Gray" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Grid.Column="2" BackgroundColor="#FFF3E0" Padding="10" CornerRadius="8" HasShadow="False">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="📅 Διαστήματα" FontSize="11" TextColor="Gray" HorizontalOptions="Center"/>
+                    <Label x:Name="AvailablePeriodsLabel" Text="0" FontSize="20" FontAttributes="Bold" TextColor="#E65100" HorizontalOptions="Center"/>
+                    <Label Text="Κενά" FontSize="10" TextColor="Gray" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+
+        <!-- Filters Info -->
+        <Frame Grid.Row="2"
+               BackgroundColor="#F3E5F5"
+               BorderColor="#9C27B0"
+               Padding="12"
+               Margin="10,5"
+               CornerRadius="8">
+            <VerticalStackLayout Spacing="4">
+                <Label x:Name="SettingsInfoLabel"
+                       FontSize="13"
+                       TextColor="#7B1FA2"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Available Periods List -->
+        <ScrollView Grid.Row="3" Padding="10,5">
+            <VerticalStackLayout x:Name="PeriodsContainer" Spacing="8"/>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

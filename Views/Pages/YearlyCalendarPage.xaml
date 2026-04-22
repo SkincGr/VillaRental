@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.YearlyCalendarPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Year Calendar">
+
+
+    <ContentPage.Resources>
+        <x:Double x:Key="BoxHeighht">30</x:Double>
+
+        <Style
+            x:Key="frmSquare"
+            CanCascade="True"
+            TargetType="Frame">
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="HasShadow" Value="False" />
+        </Style>
+
+        <Style
+            x:Key="lblTitle"
+            CanCascade="True"
+            TargetType="Label">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="TextColor" Value="Gray" />
+        </Style>
+
+        <Style
+            x:Key="lblSLine"
+            CanCascade="True"
+            TargetType="Label">
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="TextColor" Value="#2E7D32" />
+        </Style>
+
+        <Style
+            x:Key="lblTLine"
+            CanCascade="True"
+            TargetType="Label">
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="TextColor" Value=" Gray" />
+        </Style>
+
+        <Style
+            x:Key="entryLogin"
+            CanCascade="True"
+            TargetType="Entry">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="HorizontalOptions" Value="Start" />
+            <Setter Property="HorizontalTextAlignment" Value="Start" />
+            <Setter Property="WidthRequest" Value="240" />
+            <Setter Property="IsPassword" Value="False" />
+        </Style>
+
+        <Style
+            x:Key="BtnLogin"
+            CanCascade="True"
+            TargetType="Button">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextColor" Value="Gray" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Margin" Value="20,0,20,0" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="HorizontalOptions" Value="Fill" />
+        </Style>
+
+    </ContentPage.Resources>
+
+
+
+
+    <Grid Padding="0" RowDefinitions="Auto,Auto,*">
+
+        <!--  Year Navigation 1  -->
+        <Grid
+            Grid.Row="0"
+            Padding="25,5"
+            BackgroundColor="{StaticResource Primary}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="60" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="60" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Previous Year  -->
+            <Button
+                Grid.Column="0"
+                BackgroundColor="Transparent"
+                Clicked="OnPreviousYearClicked"
+                FontAttributes="Bold"
+                FontSize="22"
+                Text="◀◀"
+                TextColor="White" />
+
+            <!--  Current Year  -->
+            <Label
+                x:Name="YearLabel"
+                Grid.Column="1"
+                FontAttributes="Bold"
+                FontSize="22"
+                HorizontalOptions="Center"
+                Text="2026"
+                TextColor="White"
+                VerticalOptions="Center" />
+
+            <!--  Next Year  -->
+            <Button
+                Grid.Column="2"
+                BackgroundColor="Transparent"
+                Clicked="OnNextYearClicked"
+                FontAttributes="Bold"
+                FontSize="22"
+                Text="▶▶"
+                TextColor="White" />
+        </Grid>
+
+        <!--  Year Statistics  -->
+        <Grid
+            Grid.Row="1"
+            Padding="15,15,15,10"
+            ColumnDefinitions="*,*,*"
+            ColumnSpacing="10">
+
+            <!--  Total Reservations  -->
+            <Frame
+                Grid.Column="0"
+                BackgroundColor="#E8F5E9"
+                Style="{StaticResource frmSquare}">
+                <VerticalStackLayout Spacing="2">
+                    <Label Style="{StaticResource lblTitle}" Text="📊 Total" />
+                    <Label
+                        x:Name="TotalReservationsLabel"
+                        Style="{StaticResource lblSLine}"
+                        Text="0" />
+                    <Label Style="{StaticResource lblTLine}" Text="Reservations" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!--  Occupancy Rate  -->
+            <Frame
+                Grid.Column="1"
+                BackgroundColor="#E3F2FD"
+                Style="{StaticResource frmSquare}">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Style="{StaticResource lblTitle}" Text="📈 Days" />
+                    <Label
+                        x:Name="DaysBookedLabel"
+                        Style="{StaticResource lblSLine}"
+                        Text="0%" />
+                    <Label Style="{StaticResource lblTLine}" Text="Days Booked" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!--  Total Revenue  -->
+            <Frame
+                Grid.Column="2"
+                BackgroundColor="#FFF3E0"
+                Style="{StaticResource frmSquare}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Style="{StaticResource lblTitle}" Text="💰 Income" />
+                    <Label
+                        x:Name="TotalRevenueLabel"
+                        Style="{StaticResource lblSLine}"
+                        Text="€0"
+                        TextColor="#E65100" />
+                    <Label
+                        HorizontalOptions="Center"
+                        Style="{StaticResource lblTLine}"
+                        Text="Net Profit" />
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+
+        <!--  Months Grid  -->
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="10" Spacing="15">
+
+                <!--  Grid: 3 columns × 4 rows = 12 months  -->
+                <Grid
+                    x:Name="MonthsGrid"
+                    ColumnDefinitions="*,*,*"
+                    ColumnSpacing="10"
+                    RowDefinitions="Auto,Auto,Auto,Auto"
+                    RowSpacing="15">
+                    <!--  Months will be added dynamically  -->
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

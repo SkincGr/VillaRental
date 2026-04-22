@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="VillaRentalApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:VillaRentalApp.Views.Pages"
+    Shell.FlyoutBehavior="Flyout">
+
+    <Shell.FlyoutHeader>
+        <Grid
+            Padding="20"
+            BackgroundColor="{StaticResource Primary}"
+            HeightRequest="150">
+            <VerticalStackLayout VerticalOptions="Center">
+                <Label
+                    FontSize="60"
+                    HorizontalOptions="Center"
+                    Text="🏘️"
+                    TextColor="White" />
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HorizontalOptions="Center"
+                    Text="Villa Rental Manager"
+                    TextColor="White" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+
+    <!--  1. Reservations  -->
+
+    <FlyoutItem
+        Title="🏡 Reservations"
+        Icon="calendar.png"
+        Route="reservations">
+        <ShellContent ContentTemplate="{DataTemplate pages:ReservationsPage}" />
+    </FlyoutItem>
+
+    <!--  1.1 Expenses  -->
+
+    <FlyoutItem
+        Title="💰 Expenses"
+        Icon="calendar.png"
+        Route="expensesPage">
+        <ShellContent ContentTemplate="{DataTemplate pages:ExpensesPage}" />
+    </FlyoutItem>
+
+
+    <!--  2. Availability  -->
+
+    <FlyoutItem
+        Title="🏳️ Availability"
+        Icon="search.png"
+        Route="availability">
+        <ShellContent ContentTemplate="{DataTemplate pages:AvailabilityPage}" />
+    </FlyoutItem>
+
+
+    <!--  3. Yearly Calendar  -->
+    <FlyoutItem
+        Title="📆 Year Calendar"
+        Icon="calendar.png"
+        Route="yearlycalendar">
+        <ShellContent ContentTemplate="{DataTemplate pages:YearlyCalendarPage}" />
+    </FlyoutItem>
+
+    <!--  4. Statistics  -->
+    <FlyoutItem Title="📊 Statistics" Icon="settings.png">
+        <ShellContent
+            Title="Monthly"
+            ContentTemplate="{DataTemplate pages:AnalyticsPage}"
+            Route="analytics" />
+        <ShellContent
+            Title="Yearly"
+            ContentTemplate="{DataTemplate pages:YearlyAnalyticsPage}"
+            Route="yearlyanalytics" />
+        <ShellContent
+            Title="Expenses"
+            ContentTemplate="{DataTemplate pages:ExpensesByYear}"
+            Route="expensesByYear" />
+        <ShellContent
+            Title="Rentals Per Natioallity"
+            ContentTemplate="{DataTemplate pages:NationalityAnalyticsPage}"
+            Route="nationalityanalytics" />
+    </FlyoutItem>
+
+    <!--  5. Settings  -->
+    <FlyoutItem
+        Title="⚙️ Settings"
+        Icon="settings.png"
+        Route="settings">
+        <ShellContent ContentTemplate="{DataTemplate pages:SettingsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem
+        Title="⚙️ Progressive Tax"
+        Icon="settings.png"
+        Route="progressiveRoute">
+        <ShellContent ContentTemplate="{DataTemplate pages:TaxBracketSettingsPage}" />
+    </FlyoutItem>
+
+    <!--  5. Mailing +  Viper & WhatsApp  -->
+    <FlyoutItem Title="📑 Mailing and Messages" Icon="settings.png">
+
+        <ShellContent
+            Title="Send emails"
+            ContentTemplate="{DataTemplate pages:EmailCampaignPage}"
+            Route="EmailCampaignPageroute" />
+
+        <ShellContent
+            Title="📞 ΅WhatsApp @ Viber"
+            ContentTemplate="{DataTemplate pages:MessagingPage}"
+            Route="messagingPage" />
+
+        <ShellContent
+            Title="Templates"
+            ContentTemplate="{DataTemplate pages:EmailTemplateManagerPage}"
+            Route="emailnewroute" />
+
+    </FlyoutItem>
+
+    <FlyoutItem Title="📧 Email Utils" Icon="settings.png">
+        <ShellContent
+            Title="Email Customers"
+            ContentTemplate="{DataTemplate pages:EmailPage}"
+            Route="email" />
+        <ShellContent
+            Title="Brevo Email"
+            ContentTemplate="{DataTemplate pages:BrevoEmailPage}"
+            Route="brevoemail" />
+        <ShellContent
+            Title="Messaging"
+            ContentTemplate="{DataTemplate pages:EmailReportPage}"
+            Route="emailReportPage" />
+    </FlyoutItem>
+
+
+
+    <!--  4b. DataEdir  -->
+
+    <FlyoutItem Title="📑 Data Edit" Icon="settings.png">
+        <ShellContent
+            Title="Customers"
+            ContentTemplate="{DataTemplate pages:DataEditPage}"
+            Route="dataCustomersR" />
+        <ShellContent
+            Title="Platform"
+            ContentTemplate="{DataTemplate pages:DataPlatformPage}"
+            Route="dataProviderR" />
+    </FlyoutItem>
+
+
+    <!--  7.2. Calendar Export  -->
+    <FlyoutItem
+        Title="📅 Calendar Export"
+        Icon="calendar.png"
+        Route="calendarexport">
+        <ShellContent ContentTemplate="{DataTemplate pages:CalendarExportPage}" />
+    </FlyoutItem>
+
+    <!--  8.2. SQL Server Sync  -->
+    <FlyoutItem
+        Title="🔄 SQL Server Sync"
+        Icon="sync.png"
+        Route="sqlserversync">
+        <ShellContent ContentTemplate="{DataTemplate pages:SqlServerSyncPage}" />
+    </FlyoutItem>
+
+
+    <!--  8.3. Debug / Data Views  -->
+
+    <FlyoutItem Title="🛠 Debug" Icon="settings.png">
+
+        <ShellContent
+            Title="Sync Manager"
+            ContentTemplate="{DataTemplate pages:SyncManagerPage}"
+            Route="syncmanager" />
+        <ShellContent
+            Title="SQLite Data"
+            ContentTemplate="{DataTemplate pages:SQLiteDataPage}"
+            Route="sqlitedata" />
+        <ShellContent
+            Title="Appwrite Data"
+            ContentTemplate="{DataTemplate pages:AppwriteDataPage}"
+            Route="appwritedata" />
+    </FlyoutItem>
+
+
+    <Shell.FlyoutFooter>
+        <Grid
+            Padding="10"
+            BackgroundColor="LightGray"
+            HeightRequest="60">
+            <Label
+                FontSize="12"
+                HorizontalOptions="Center"
+                Text="© 2024 Villa Rental Manager"
+                VerticalOptions="Center" />
+        </Grid>
+    </Shell.FlyoutFooter>
+
+</Shell>
+

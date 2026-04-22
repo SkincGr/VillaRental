@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.MessagingPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="this"
+    Title="📱 Send Messages">
+
+
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!--  App Selection (WhatsApp or Viber)  -->
+            <Frame
+                Padding="15"
+                BackgroundColor="#F3E5F5"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button
+                            x:Name="WhatsAppButton"
+                            Grid.Column="0"
+                            BackgroundColor="#25D366"
+                            Clicked="OnWhatsAppSelected"
+                            CornerRadius="8"
+                            FontSize="16"
+                            HeightRequest="50"
+                            Text="💬 WhatsApp"
+                            TextColor="White" />
+
+                        <Button
+                            x:Name="ViberButton"
+                            Grid.Column="1"
+                            BackgroundColor="#7360F2"
+                            Clicked="OnViberSelected"
+                            CornerRadius="8"
+                            FontSize="16"
+                            HeightRequest="50"
+                            Text="📞 Viber"
+                            TextColor="White" />
+                    </Grid>
+
+                    <Label
+                        x:Name="SelectedAppLabel"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        HorizontalOptions="Center"
+                        Text="Select an app to continue"
+                        TextColor="#666" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!--  Main Content (visible after app selection)  -->
+            <VerticalStackLayout
+                x:Name="MainContent"
+                IsVisible="False"
+                Spacing="20">
+
+                <!--  Recipient Selection  -->
+                <Frame
+                    Padding="15"
+                    BackgroundColor="#E8F5E9"
+                    CornerRadius="10">
+
+                    <VerticalStackLayout Spacing="15">
+                        <Grid ColumnDefinitions="Auto,*,*" ColumnSpacing="10">
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                Text="👤 Send To:"
+                                VerticalOptions="Center" />
+                            <Button
+                                x:Name="onGroupSelected"
+                                Grid.Column="1"
+                                BackgroundColor="#25D366"
+                                Clicked="OnGroupSelected"
+                                CornerRadius="8"
+                                FontSize="16"
+                                HeightRequest="40"
+                                Text="Person"
+                                TextColor="White"
+                                WidthRequest="90" />
+
+                            <Button
+                                x:Name="onPersoSelected"
+                                Grid.Column="2"
+                                BackgroundColor="#7360F2"
+                                Clicked="onPersonSelected"
+                                CornerRadius="8"
+                                FontSize="16"
+                                HeightRequest="40"
+                                Text="Group"
+                                TextColor="White"
+                                WidthRequest="90" />
+                        </Grid>
+
+                        <!--  Customer Picker  -->
+                        <VerticalStackLayout
+                            x:Name="CustomerSection"
+                            IsVisible="False"
+                            Spacing="10">
+                            <Picker
+                                x:Name="CustomerPicker"
+                                Title="Select Customer"
+                                SelectedIndexChanged="OnCustomerSelected" />
+                            <Entry
+                                x:Name="PhoneEntry"
+                                Keyboard="Telephone"
+                                Placeholder="Phone number (with country code, e.g., +306912345678)"
+                                ReturnType="Done" />
+                        </VerticalStackLayout>
+
+                        <!--  Group Link  -->
+                        <VerticalStackLayout
+                            x:Name="GroupSection"
+                            IsVisible="False"
+                            Spacing="10">
+                            <Label
+                                x:Name="GroupLinkLabel"
+                                FontSize="14"
+                                Text="Enter Group Invite Link:"
+                                TextColor="#666" />
+                            <Entry
+                                x:Name="GroupLinkEntry"
+                                Placeholder="Paste group invite link here"
+                                ReturnType="Done" />
+                            <Label
+                                x:Name="GroupTipLabel"
+                                FontSize="12"
+                                TextColor="#999" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!--  Reservation Selection (Optional)  -->
+                <Frame
+                    Padding="15"
+                    BackgroundColor="#FFF3E0"
+                    CornerRadius="10">
+                    <VerticalStackLayout Spacing="15">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            Text="📅 Reservation (Optional):" />
+
+                        <Picker
+                            x:Name="ReservationPicker"
+                            Title="Select reservation (optional)"
+                            SelectedIndexChanged="OnReservationSelected" />
+
+                        <Label
+                            FontSize="12"
+                            Text="💡 Select a reservation to auto-fill details in templates"
+                            TextColor="#999" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!--  Message Templates  -->
+                <Frame
+                    Padding="15"
+                    BackgroundColor="#E3F2FD"
+                    CornerRadius="10">
+                    <VerticalStackLayout Spacing="15">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            Text="📝 Message Template:" />
+
+                        <Picker
+                            x:Name="TemplatePicker"
+                            Title="Select Template"
+                            SelectedIndexChanged="OnTemplateSelected">
+                            <Picker.Items>
+                                <x:String>Custom Message</x:String>
+                                <x:String>Booking Confirmation</x:String>
+                                <x:String>Check-in Reminder</x:String>
+                                <x:String>Check-out Reminder</x:String>
+                                <x:String>Payment Reminder</x:String>
+                                <x:String>Welcome Message</x:String>
+                                <x:String>Thank You Message</x:String>
+                                <x:String>House Rules</x:String>
+                                <x:String>WiFi and Amenities Info</x:String>
+                            </Picker.Items>
+                        </Picker>
+
+                        <!--  Message Preview  -->
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            Text="Message Preview:" />
+
+                        <Frame
+                            Padding="10"
+                            BackgroundColor="White"
+                            BorderColor="#DDD"
+                            CornerRadius="5">
+                            <Editor
+                                x:Name="MessageEditor"
+                                AutoSize="TextChanges"
+                                FontSize="14"
+                                MinimumHeightRequest="150"
+                                Placeholder="Type your message here..."
+                                TextChanged="OnMessageChanged" />
+                        </Frame>
+
+                        <Label
+                            x:Name="CharCountLabel"
+                            FontSize="12"
+                            HorizontalOptions="End"
+                            Text="0 characters"
+                            TextColor="#666" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!--  Quick Insert Buttons  -->
+                <Frame
+                    Padding="15"
+                    BackgroundColor="#FCE4EC"
+                    CornerRadius="10">
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            Text="⚡ Quick Insert:" />
+
+                        <FlexLayout JustifyContent="Start" Wrap="Wrap">
+                            <Button
+                                Margin="5"
+                                Clicked="OnInsertCustomerName"
+                                CornerRadius="15"
+                                FontSize="12"
+                                HeightRequest="35"
+                                Text="👤 Customer Name" />
+                            <Button
+                                Margin="5"
+                                Clicked="OnInsertDates"
+                                CornerRadius="15"
+                                FontSize="12"
+                                HeightRequest="35"
+                                Text="📅 Dates" />
+                            <Button
+                                Margin="5"
+                                Clicked="OnInsertPrice"
+                                CornerRadius="15"
+                                FontSize="12"
+                                HeightRequest="35"
+                                Text="💰 Price" />
+                            <Button
+                                Margin="5"
+                                Clicked="OnInsertAddress"
+                                CornerRadius="15"
+                                FontSize="12"
+                                HeightRequest="35"
+                                Text="📍 Address" />
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!--  Send Button  -->
+                <Button
+                    x:Name="SendButton"
+                    BackgroundColor="{StaticResource Primary}"
+                    Clicked="OnSendClicked"
+                    CornerRadius="10"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HeightRequest="55"
+                    Text="📤 Send Message"
+                    TextColor="White" />
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

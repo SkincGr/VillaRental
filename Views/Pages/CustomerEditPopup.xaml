@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VillaRentalApp.ViewModels"
+             x:Class="VillaRentalApp.Views.Pages.CustomerEditPopup"
+             x:DataType="viewmodels:CustomerEditViewModel"
+             BackgroundColor="Transparent"
+             x:Name="this">
+
+    <!-- Overlay Background -->
+    <Grid BackgroundColor="#80000000" Padding="20">
+        
+        <!-- Loading Indicator -->
+        <ActivityIndicator IsRunning="{Binding IsLoading}"
+                         IsVisible="{Binding IsLoading}"
+                         Color="White"
+                         VerticalOptions="Center"
+                         HorizontalOptions="Center"
+                         WidthRequest="50"
+                         HeightRequest="50"/>
+
+        <!-- Customer Edit Card -->
+        <Frame IsVisible="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"
+               BackgroundColor="White"
+               Padding="0"
+               CornerRadius="16"
+               HasShadow="True"
+               MaximumWidthRequest="500"
+               MaximumHeightRequest="600"
+               VerticalOptions="Center"
+               HorizontalOptions="Center">
+            
+            <Grid RowDefinitions="Auto,*,Auto">
+                
+                <!-- Header -->
+                <Grid Grid.Row="0"
+                      BackgroundColor="{StaticResource Primary}"
+                      Padding="20,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Label Grid.Column="0"
+                           Text="{Binding Title}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           VerticalOptions="Center"/>
+                    
+                    <Button Grid.Column="1"
+                            Text="✕"
+                            Command="{Binding CancelCommand}"
+                            BackgroundColor="Transparent"
+                            TextColor="White"
+                            FontSize="24"
+                            WidthRequest="40"
+                            HeightRequest="40"
+                            CornerRadius="20"
+                            Padding="0"/>
+                </Grid>
+
+                <!-- Form Content -->
+                <ScrollView Grid.Row="1" Padding="20">
+                    <VerticalStackLayout Spacing="15">
+                        
+                        <!-- Name Field -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Name *"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#424242"/>
+                            <Border StrokeThickness="1"
+                                    Stroke="{Binding HasNameError, Converter={StaticResource ErrorBorderConverter}}"
+                                    BackgroundColor="White"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="2">
+                                <Entry Text="{Binding Name}"
+                                       Placeholder="Enter customer name"
+                                       FontSize="16"
+                                       TextColor="#212121"/>
+                            </Border>
+                            <Label Text="{Binding NameError}"
+                                   IsVisible="{Binding HasNameError}"
+                                   TextColor="#F44336"
+                                   FontSize="12"
+                                   Margin="5,0,0,0"/>
+                        </VerticalStackLayout>
+
+                        <!-- Email Field -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Email"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#424242"/>
+                            <Border StrokeThickness="1"
+                                    Stroke="#E0E0E0"
+                                    BackgroundColor="White"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="2">
+                                <Entry Text="{Binding Email}"
+                                       Placeholder="customer@example.com"
+                                       Keyboard="Email"
+                                       FontSize="16"
+                                       TextColor="#212121"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Phone Field -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Phone"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#424242"/>
+                            <Border StrokeThickness="1"
+                                    Stroke="#E0E0E0"
+                                    BackgroundColor="White"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="2">
+                                <Entry Text="{Binding Phone}"
+                                       Placeholder="+30 123 456 7890"
+                                       Keyboard="Telephone"
+                                       FontSize="16"
+                                       TextColor="#212121"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Nationality Picker -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Nationality"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#424242"/>
+                            <Border StrokeThickness="1"
+                                    Stroke="#E0E0E0"
+                                    BackgroundColor="White"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="2">
+                                <Picker ItemsSource="{Binding Nationalities}"
+                                        ItemDisplayBinding="{Binding Nationallity}"
+                                        SelectedItem="{Binding SelectedNationalityId}"
+                                        Title="Select nationality"
+                                        FontSize="16"
+                                        TextColor="#212121"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Customer ID Display (Edit mode only) -->
+                        <VerticalStackLayout Spacing="5"
+                                           IsVisible="{Binding IsEditMode}">
+                            <Label Text="Customer ID"
+                                   FontSize="12"
+                                   TextColor="#757575"/>
+                            <Label Text="{Binding CustomerId}"
+                                   FontSize="12"
+                                   TextColor="#9E9E9E"
+                                   FontFamily="Courier"/>
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <!-- Action Buttons -->
+                <Grid Grid.Row="2"
+                      ColumnDefinitions="*,*"
+                      ColumnSpacing="10"
+                      Padding="20,15"
+                      BackgroundColor="#F5F5F5">
+                    
+                    <Button Grid.Column="0"
+                            Text="Cancel"
+                            Command="{Binding CancelCommand}"
+                            BackgroundColor="#9E9E9E"
+                            TextColor="White"
+                            CornerRadius="8"
+                            FontSize="16"
+                            HeightRequest="48"/>
+                    
+                    <Button Grid.Column="1"
+                            Text="Save"
+                            Command="{Binding SaveCommand}"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            CornerRadius="8"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            HeightRequest="48"/>
+                </Grid>
+
+            </Grid>
+        </Frame>
+    </Grid>
+</ContentPage>

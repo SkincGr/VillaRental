@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VillaRentalApp.ViewModels"
+             xmlns:models="clr-namespace:VillaRentalApp.Models"
+             x:Class="VillaRentalApp.Views.Pages.MasterDataPage"
+             x:Name="this"
+             Title="📋 Master Data">
+    
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="👥 Customers" Clicked="OnCustomersClicked" Order="Secondary"/>
+        <ToolbarItem Text="🌍 Nationalities" Clicked="OnNationalitiesClicked" Order="Secondary"/>
+        <ToolbarItem Text="🏢 Platforms" Clicked="OnPlatformsClicked" Order="Secondary"/>
+        <ToolbarItem Text="🔄 Refresh" Clicked="OnRefreshClicked" IconImageSource="refresh.png"/>
+        <ToolbarItem Text="🗑️ Remove Duplicates" Clicked="OnRemoveDuplicatesClicked" Order="Secondary"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        
+        <!-- Header -->
+        <Frame Grid.Row="0"
+               BackgroundColor="{StaticResource Primary}"
+               Padding="15,20"
+               CornerRadius="0">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label x:Name="TitleLabel"
+                           Text="📋 Master Data - Customers"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+                    <Label x:Name="SubtitleLabel"
+                           Text="Manage your data tables"
+                           FontSize="14"
+                           TextColor="White"
+                           Opacity="0.9"/>
+                </VerticalStackLayout>
+                
+                <Button Grid.Column="1"
+                        Text="➕ Add New"
+                        Command="{Binding Source={x:Reference this}, Path=AddNewCommand}"
+                        BackgroundColor="White"
+                        TextColor="{StaticResource Primary}"
+                        FontAttributes="Bold"
+                        VerticalOptions="Center"
+                        Padding="20,10"/>
+            </Grid>
+        </Frame>
+
+        <!-- Info Bar -->
+        <Frame Grid.Row="1"
+               BackgroundColor="#F5F5F5"
+               Padding="15,10"
+               Margin="0"
+               CornerRadius="0"
+               HasShadow="False">
+            <Label x:Name="TotalItemsLabel"
+                   Text="Total: 0 items"
+                   FontSize="14"
+                   FontAttributes="Bold"
+                   HorizontalOptions="End"/>
+        </Frame>
+
+        <!-- Data Grid -->
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="15" Spacing="15">
+                
+                <!-- Loading Indicator -->
+                <ActivityIndicator IsRunning="{Binding Source={x:Reference this}, Path=IsLoading}"
+                                   IsVisible="{Binding Source={x:Reference this}, Path=IsLoading}"
+                                   Color="{StaticResource Primary}"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"
+                                   Margin="0,50"/>
+
+                <!-- Data List -->
+                <CollectionView ItemsSource="{Binding Source={x:Reference this}, Path=CurrentPageItems}"
+                                IsVisible="{Binding Source={x:Reference this}, Path=IsNotLoading}"
+                                SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BackgroundColor="White"
+                                   Padding="15"
+                                   Margin="0,0,0,10"
+                                   CornerRadius="8"
+                                   HasShadow="True">
+                                <VerticalStackLayout Spacing="10">
+                                    <!-- Content -->
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding DisplayText}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="#212121"/>
+                                        <Label Text="{Binding SubText}"
+                                               FontSize="14"
+                                               TextColor="#757575"
+                                               IsVisible="{Binding HasSubText}"/>
+                                    </VerticalStackLayout>
+
+                                    <!-- Actions Below -->
+                                    <HorizontalStackLayout Spacing="10" HorizontalOptions="End">
+                                        <Button Text="✏️ Edit"
+                                                Clicked="OnEditClicked"
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="#2196F3"
+                                                TextColor="White"
+                                                Padding="15,8"
+                                                CornerRadius="5"
+                                                FontSize="14"/>
+                                        <Button Text="🗑️ Delete"
+                                                Clicked="OnDeleteClicked"
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="#F44336"
+                                                TextColor="White"
+                                                Padding="15,8"
+                                                CornerRadius="5"
+                                                FontSize="14"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Empty State -->
+                <VerticalStackLayout IsVisible="{Binding Source={x:Reference this}, Path=IsEmpty}"
+                                     Spacing="10"
+                                     Padding="0,50"
+                                     HorizontalOptions="Center">
+                    <Label Text="📭"
+                           FontSize="48"
+                           HorizontalOptions="Center"/>
+                    <Label Text="No items found"
+                           FontSize="18"
+                           TextColor="#757575"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Click ➕ Add New to add items"
+                           FontSize="14"
+                           TextColor="#9E9E9E"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Edit Card Overlay -->
+        <Grid Grid.RowSpan="3"
+              IsVisible="{Binding Source={x:Reference this}, Path=IsEditing}"
+              BackgroundColor="#80000000"
+              Padding="20">
+            <Frame BackgroundColor="White"
+                   Padding="20"
+                   CornerRadius="12"
+                   HasShadow="True"
+                   MaximumWidthRequest="500"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <!-- Title -->
+                    <Label Grid.Row="0"
+                           Text="{Binding Source={x:Reference this}, Path=EditTitle}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"
+                           Margin="0,0,0,15"/>
+
+                    <!-- Edit Form (Dynamic based on table type) -->
+                    <ScrollView Grid.Row="1" MaximumHeightRequest="400">
+                        <StackLayout x:Name="EditFormContainer" Spacing="15"/>
+                    </ScrollView>
+
+                    <!-- Actions -->
+                    <Grid Grid.Row="2"
+                          ColumnDefinitions="*,*"
+                          ColumnSpacing="10"
+                          Margin="0,15,0,0">
+                        <Button Grid.Column="0"
+                                Text="Cancel"
+                                Clicked="OnCancelEditClicked"
+                                BackgroundColor="#9E9E9E"
+                                TextColor="White"
+                                CornerRadius="6"
+                                FontSize="16"/>
+                        <Button Grid.Column="1"
+                                Text="Save"
+                                Clicked="OnSaveEditClicked"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White"
+                                CornerRadius="6"
+                                FontSize="16"
+                                FontAttributes="Bold"/>
+                    </Grid>
+                </Grid>
+            </Frame>
+        </Grid>
+    </Grid>
+</ContentPage>

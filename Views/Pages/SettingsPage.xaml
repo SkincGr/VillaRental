@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VillaRentalApp.Views.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:components="clr-namespace:VillaRentalApp.Views.Components"
+    Title="Settings">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="20">
+
+            <!--  Header  -->
+            <Label
+                FontAttributes="Bold"
+                FontSize="28"
+                HorizontalOptions="Center"
+                Text="⚙️ Rental Settings" />
+
+            <!--  Rental Season  -->
+            <Frame
+                Padding="20"
+                BackgroundColor="White"
+                BorderColor="{StaticResource Gray200}"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="📅 Rental Season"
+                        TextColor="{StaticResource Primary}" />
+
+                    <Label
+                        FontSize="14"
+                        Text="Define the exact dates when rentals are allowed"
+                        TextColor="Gray" />
+
+                    <!--  Season Start  -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            Text="Season Start:" />
+                        <Grid ColumnDefinitions="2*,3*" ColumnSpacing="10">
+                            <Picker
+                                x:Name="SeasonStartDayPicker"
+                                Title="Day"
+                                Grid.Column="0"
+                                FontSize="16"
+                                SelectedIndexChanged="OnSeasonChanged" />
+                            <Picker
+                                x:Name="SeasonStartMonthPicker"
+                                Grid.Column="1"
+                                FontSize="16"
+                                SelectedIndexChanged="OnSeasonChanged">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>January</x:String>
+                                        <x:String>February</x:String>
+                                        <x:String>March</x:String>
+                                        <x:String>April</x:String>
+                                        <x:String>May</x:String>
+                                        <x:String>June</x:String>
+                                        <x:String>July</x:String>
+                                        <x:String>August</x:String>
+                                        <x:String>September</x:String>
+                                        <x:String>October</x:String>
+                                        <x:String>November</x:String>
+                                        <x:String>December</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!--  Season End  -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            Text="Season End:" />
+                        <Grid ColumnDefinitions="2*,3*" ColumnSpacing="10">
+                            <Picker
+                                x:Name="SeasonEndDayPicker"
+                                Title="Day"
+                                Grid.Column="0"
+                                FontSize="16"
+                                SelectedIndexChanged="OnSeasonChanged" />
+                            <Picker
+                                x:Name="SeasonEndMonthPicker"
+                                Grid.Column="1"
+                                FontSize="16"
+                                SelectedIndexChanged="OnSeasonChanged">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>January</x:String>
+                                        <x:String>February</x:String>
+                                        <x:String>March</x:String>
+                                        <x:String>April</x:String>
+                                        <x:String>May</x:String>
+                                        <x:String>June</x:String>
+                                        <x:String>July</x:String>
+                                        <x:String>August</x:String>
+                                        <x:String>September</x:String>
+                                        <x:String>October</x:String>
+                                        <x:String>November</x:String>
+                                        <x:String>December</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!--  Season Preview  -->
+                    <Frame
+                        Padding="10"
+                        BackgroundColor="#E8F5E9"
+                        BorderColor="#4CAF50"
+                        CornerRadius="8">
+                        <Label
+                            x:Name="SeasonPreviewLabel"
+                            FontSize="14"
+                            HorizontalOptions="Center"
+                            Text="Season: April - October"
+                            TextColor="#2E7D32" />
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!--  Minimum Rental Days  -->
+            <Frame
+                Padding="20"
+                BackgroundColor="White"
+                BorderColor="{StaticResource Gray200}"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="⏱️ Minimum Rental Duration"
+                        TextColor="{StaticResource Primary}" />
+
+                    <Label
+                        FontSize="14"
+                        Text="Minimum number of days for a rental"
+                        TextColor="Gray" />
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
+                        <Button
+                            BackgroundColor="{StaticResource Primary}"
+                            Clicked="OnMinusDaysClicked"
+                            FontSize="24"
+                            HeightRequest="50"
+                            Text="-"
+                            WidthRequest="50" />
+
+                        <Frame
+                            Padding="20,10"
+                            BorderColor="{StaticResource Primary}"
+                            CornerRadius="8"
+                            HasShadow="False">
+                            <Label
+                                x:Name="MinDaysLabel"
+                                FontAttributes="Bold"
+                                FontSize="24"
+                                HorizontalOptions="Center"
+                                Text="5 days"
+                                TextColor="{StaticResource Primary}"
+                                VerticalOptions="Center" />
+                        </Frame>
+
+                        <Button
+                            BackgroundColor="{StaticResource Primary}"
+                            Clicked="OnPlusDaysClicked"
+                            FontSize="24"
+                            HeightRequest="50"
+                            Text="+"
+                            WidthRequest="50" />
+                    </HorizontalStackLayout>
+
+                    <Label
+                        FontSize="12"
+                        HorizontalOptions="Center"
+                        Text="Valid range: 1-30 days"
+                        TextColor="Gray" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!--  Notifications  -->
+            <Frame
+                Padding="20"
+                BackgroundColor="White"
+                BorderColor="{StaticResource Gray200}"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="🔔 Ειδοποιήσεις Κρατήσεων"
+                        TextColor="{StaticResource Primary}" />
+
+                    <Label
+                        FontSize="14"
+                        Text="Αυτόματες ειδοποιήσεις 5 ημέρες πριν από κάθε κράτηση"
+                        TextColor="Gray" />
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                        <Label
+                            FontSize="14"
+                            Text="Προγραμματισμένες:"
+                            VerticalOptions="Center" />
+                        <Label
+                            x:Name="ScheduledNotificationsLabel"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            Text="0"
+                            TextColor="{StaticResource Primary}"
+                            VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button
+                            Grid.Column="0"
+                            BackgroundColor="#4CAF50"
+                            Clicked="OnScheduleNotificationsClicked"
+                            Text="📅 Ενεργοποίηση"
+                            TextColor="White" />
+
+                        <Button
+                            Grid.Column="1"
+                            BackgroundColor="#F44336"
+                            Clicked="OnCancelNotificationsClicked"
+                            Text="🔕 Απενεργοποίηση"
+                            TextColor="White" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!--  Sender Email  -->
+            <Frame
+                Padding="20"
+                BackgroundColor="White"
+                BorderColor="{StaticResource Gray200}"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="📧 Email Αποστολέα"
+                        TextColor="{StaticResource Primary}" />
+
+                    <Label
+                        FontSize="14"
+                        Text="Η διεύθυνση email που θα χρησιμοποιείται για την αποστολή μηνυμάτων"
+                        TextColor="Gray" />
+
+                    <Entry
+                        x:Name="SenderEmailEntry"
+                        FontSize="16"
+                        Keyboard="Email"
+                        Placeholder="π.χ. sender@example.com"
+                        TextChanged="OnSenderEmailChanged" />
+
+                    <Label
+                        FontSize="12"
+                        Text="Αποθηκεύεται μόνο στα settings της συσκευής"
+                        TextColor="Gray" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!--  Save Button  -->
+            <Button
+                Margin="0,10,0,0"
+                Padding="15"
+                BackgroundColor="{StaticResource Primary}"
+                Clicked="OnSaveClicked"
+                FontAttributes="Bold"
+                FontSize="18"
+                Text="💾 Save Settings"
+                TextColor="White" />
+
+            <!--  Info  -->
+            <Frame
+                Padding="15"
+                BackgroundColor="#FFF3E0"
+                BorderColor="#FFB74D"
+                CornerRadius="10">
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="ℹ️ How Settings Affect the App"
+                        TextColor="#E65100" />
+                    <Label LineBreakMode="WordWrap" TextColor="#E65100">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="• " />
+                                <Span FontAttributes="Bold" Text="Rental Season" />
+                                <Span Text=": Calendars show only these months" />
+                                <Span Text="&#x0a;• " />
+                                <Span FontAttributes="Bold" Text="Minimum Days" />
+                                <Span Text=": Reservations must be at least this long" />
+                                <Span Text="&#x0a;• " />
+                                <Span FontAttributes="Bold" Text="Tax Rate" />
+                                <Span Text=": Used in analytics calculations (deprecated - use Tax Brackets below)" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Tax Brackets Component
+            <components:TaxBracketSettingsView x:Name="TaxBracketSettings"/>-->
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

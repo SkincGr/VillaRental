@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VillaRentalApp.Views.Pages.SyncManagerPage"
+             Title="Sync Manager">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="20">
+
+            <!-- Header -->
+            <Label Text="🔄 Sync Manager"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <!-- Status Cards -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                
+                <!-- SQLite Card -->
+                <Frame Grid.Column="0" 
+                       BackgroundColor="#E8F5E9"
+                       BorderColor="#4CAF50"
+                       Padding="15"
+                       CornerRadius="10">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="📱 SQLite (Local)"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#2E7D32"/>
+                        
+                        <Label Text="Reservations:"
+                               FontSize="12"
+                               TextColor="Gray"/>
+                        <Label x:Name="SQLiteCountLabel"
+                               Text="0"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#2E7D32"/>
+                        
+                        <BoxView HeightRequest="1" Color="#A5D6A7" Margin="0,5"/>
+                        
+                        <Label Text="Customers:"
+                               FontSize="12"
+                               TextColor="Gray"/>
+                        <Label x:Name="SQLiteCustomersLabel"
+                               Text="0"
+                               FontSize="18"
+                               TextColor="#2E7D32"/>
+                        
+                        <Label Text="Platforms:"
+                               FontSize="12"
+                               TextColor="Gray"/>
+                        <Label x:Name="SQLitePlatformsLabel"
+                               Text="0"
+                               FontSize="18"
+                               TextColor="#2E7D32"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Appwrite Card -->
+                <Frame Grid.Column="1"
+                       BackgroundColor="#E3F2FD"
+                       BorderColor="#2196F3"
+                       Padding="15"
+                       CornerRadius="10">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="☁️ Appwrite (Cloud)"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#1976D2"/>
+                        
+                        <Label Text="Reservations:"
+                               FontSize="12"
+                               TextColor="Gray"/>
+                        <Label x:Name="AppwriteCountLabel"
+                               Text="0"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#1976D2"/>
+                        
+                        <BoxView HeightRequest="1" Color="#90CAF9" Margin="0,5"/>
+                        
+                        <Label Text="Customers:"
+                               FontSize="12"
+                               TextColor="Gray"/>
+                        <Label x:Name="AppwriteCustomersLabel"
+                               Text="0"
+                               FontSize="18"
+                               TextColor="#1976D2"/>
+                        
+                        <Label Text="Platforms:"
+                               FontSize="12"
+                               TextColor="Gray"/>
+                        <Label x:Name="AppwritePlatformsLabel"
+                               Text="0"
+                               FontSize="18"
+                               TextColor="#1976D2"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </Grid>
+
+            <!-- Status Message -->
+            <Frame x:Name="StatusFrame"
+                   BackgroundColor="#FFF3E0"
+                   BorderColor="#FFB74D"
+                   Padding="15"
+                   CornerRadius="10">
+                <VerticalStackLayout Spacing="8">
+                    <Label x:Name="StatusLabel"
+                           Text="Click Refresh to check status"
+                           FontSize="14"
+                           TextColor="#E65100"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Test Connection Button -->
+            <Button Text="🔍 Test Appwrite Connection"
+                    Clicked="OnTestConnectionClicked"
+                    BackgroundColor="#FF9800"
+                    TextColor="White"
+                    FontSize="16"
+                    Padding="15"
+                    CornerRadius="10"/>
+
+            <!-- Sync Actions -->
+            <Label Text="Sync Actions"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0"/>
+
+            <!-- Refresh Stats -->
+            <Button Text="🔄 Refresh Statistics"
+                    Clicked="OnRefreshClicked"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontSize="16"
+                    Padding="15"/>
+
+            <!-- Sync from Appwrite to SQLite -->
+            <Frame BackgroundColor="#E8F5E9" BorderColor="#4CAF50" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="☁️ → 📱 Sync FROM Appwrite TO SQLite"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#2E7D32"/>
+                    <Label Text="Download all data from cloud and save to local database"
+                           FontSize="12"
+                           TextColor="Gray"
+                           LineBreakMode="WordWrap"/>
+                    <Button Text="⬇️ Sync from Cloud"
+                            Clicked="OnSyncFromAppwriteClicked"
+                            BackgroundColor="#4CAF50"
+                            TextColor="White"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Incremental Sync from Appwrite -->
+            <Frame BackgroundColor="#FFF3E0" BorderColor="#FF9800" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="⚡ Incremental Sync (Fast!)"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#E65100"/>
+                    <Label Text="Sync only changes since last sync - much faster!"
+                           FontSize="12"
+                           TextColor="Gray"
+                           LineBreakMode="WordWrap"/>
+                    
+                    <!-- Last Sync Info -->
+                    <Label x:Name="LastSyncLabel"
+                           Text="Last sync: Never"
+                           FontSize="11"
+                           TextColor="#F57C00"
+                           FontAttributes="Italic"/>
+                    
+                    <Button Text="⚡ Incremental Sync"
+                            Clicked="OnIncrementalSyncClicked"
+                            BackgroundColor="#FF9800"
+                            TextColor="White"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Sync from SQLite to Appwrite -->
+            <Frame BackgroundColor="#E3F2FD" BorderColor="#2196F3" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📱 → ☁️ Sync FROM SQLite TO Appwrite"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#1976D2"/>
+                    <Label Text="Upload all local data to cloud (use with caution!)"
+                           FontSize="12"
+                           TextColor="Gray"
+                           LineBreakMode="WordWrap"/>
+                    <Button Text="⬆️ Sync to Cloud"
+                            Clicked="OnSyncToAppwriteClicked"
+                            BackgroundColor="#2196F3"
+                            TextColor="White"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Danger Zone -->
+            <Label Text="⚠️ Danger Zone"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#D32F2F"
+                   Margin="0,20,0,0"/>
+
+            <!-- Clear SQLite -->
+            <Frame BackgroundColor="#FFEBEE" BorderColor="#EF5350" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🗑️ Clear SQLite Database"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#C62828"/>
+                    <Label Text="Delete ALL local data (cannot be undone!)"
+                           FontSize="12"
+                           TextColor="#D32F2F"/>
+                    <Button Text="Clear Local Database"
+                            Clicked="OnClearSQLiteClicked"
+                            BackgroundColor="#EF5350"
+                            TextColor="White"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Loading -->
+            <ActivityIndicator x:Name="LoadingIndicator"
+                             IsRunning="False"
+                             Color="{StaticResource Primary}"
+                             HeightRequest="50"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

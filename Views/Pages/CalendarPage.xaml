@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VillaRentalApp.Views.Pages.CalendarPage"
+             Title="Calendar">
+
+    <Grid RowDefinitions="Auto,*,300" Padding="0">
+        
+        <!-- Month Navigation -->
+        <Grid Grid.Row="0" 
+              BackgroundColor="{StaticResource Primary}"
+              Padding="15,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="50"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="50"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Previous Month -->
+            <Button Grid.Column="0"
+                    Text="◀"
+                    Clicked="OnPreviousMonthClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold"/>
+
+            <!-- Current Month/Year -->
+            <Label Grid.Column="1"
+                   x:Name="MonthYearLabel"
+                   Text="January 2026"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+            <!-- Next Month -->
+            <Button Grid.Column="2"
+                    Text="▶"
+                    Clicked="OnNextMonthClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold"/>
+        </Grid>
+
+        <!-- Calendar Grid -->
+        <ScrollView Grid.Row="1" Padding="10">
+            <VerticalStackLayout Spacing="10">
+                
+                <!-- Day Headers -->
+                <Grid ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="5">
+                    <Label Grid.Column="0" Text="Sun" HorizontalOptions="Center" FontAttributes="Bold" TextColor="Gray"/>
+                    <Label Grid.Column="1" Text="Mon" HorizontalOptions="Center" FontAttributes="Bold" TextColor="Gray"/>
+                    <Label Grid.Column="2" Text="Tue" HorizontalOptions="Center" FontAttributes="Bold" TextColor="Gray"/>
+                    <Label Grid.Column="3" Text="Wed" HorizontalOptions="Center" FontAttributes="Bold" TextColor="Gray"/>
+                    <Label Grid.Column="4" Text="Thu" HorizontalOptions="Center" FontAttributes="Bold" TextColor="Gray"/>
+                    <Label Grid.Column="5" Text="Fri" HorizontalOptions="Center" FontAttributes="Bold" TextColor="Gray"/>
+                    <Label Grid.Column="6" Text="Sat" HorizontalOptions="Center" FontAttributes="Bold" TextColor="Gray"/>
+                </Grid>
+
+                <!-- Calendar Days Grid -->
+                <Grid x:Name="CalendarGrid" 
+                      ColumnDefinitions="*,*,*,*,*,*,*" 
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                      ColumnSpacing="5"
+                      RowSpacing="5">
+                    <!-- Days will be added dynamically -->
+                </Grid>
+
+                <!-- Legend -->
+                <HorizontalStackLayout Spacing="20" Margin="10,20,10,0" HorizontalOptions="Center">
+                    <HorizontalStackLayout Spacing="8">
+                        <Frame BackgroundColor="#FFF9C4" 
+                               WidthRequest="25" 
+                               HeightRequest="25" 
+                               CornerRadius="12"
+                               BorderColor="#FBC02D"
+                               Padding="0"/>
+                        <Label Text="Has Reservation" TextColor="Gray" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="8">
+                        <Frame BackgroundColor="#FF5722" 
+                               WidthRequest="25" 
+                               HeightRequest="25" 
+                               CornerRadius="12"
+                               Padding="0"/>
+                        <Label Text="Selected" TextColor="Gray" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Reservations List -->
+        <Frame Grid.Row="2" 
+               BackgroundColor="White"
+               CornerRadius="20,20,0,0"
+               Padding="15"
+               HasShadow="True"
+               Margin="-5,0,-5,0">
+            <Grid RowDefinitions="Auto,*">
+                
+                <!-- Header -->
+                <HorizontalStackLayout Grid.Row="0" Spacing="10" Margin="0,0,0,10">
+                    <Label Text="📋" FontSize="20"/>
+                    <Label x:Name="ReservationsHeaderLabel"
+                           Text="Reservations"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+
+                <!-- Reservations CollectionView -->
+                <ScrollView Grid.Row="1">
+                    <CollectionView x:Name="ReservationsCollectionView"
+                                   SelectionMode="Single"
+                                   SelectionChanged="OnReservationSelected">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Padding="12" 
+                                       Margin="0,5"
+                                       CornerRadius="10"
+                                       BorderColor="{StaticResource Gray200}"
+                                       HasShadow="False"
+                                       BackgroundColor="White">
+                                    <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*" ColumnSpacing="10" RowSpacing="5">
+                                        
+                                        <!-- Date Badge -->
+                                        <Frame Grid.Row="0" Grid.Column="0" Grid.RowSpan="3"
+                                               BackgroundColor="{StaticResource Primary}"
+                                               Padding="10"
+                                               CornerRadius="8"
+                                               HasShadow="False"
+                                               WidthRequest="60"
+                                               HeightRequest="60">
+                                            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="0">
+                                                <Label Text="{Binding StartDate, StringFormat='{0:dd}'}"
+                                                       FontSize="24"
+                                                       FontAttributes="Bold"
+                                                       TextColor="White"
+                                                       HorizontalOptions="Center"/>
+                                                <Label Text="{Binding StartDate, StringFormat='{0:MMM}'}"
+                                                       FontSize="11"
+                                                       TextColor="White"
+                                                       HorizontalOptions="Center"/>
+                                            </VerticalStackLayout>
+                                        </Frame>
+
+                                        <!-- Customer Name -->
+                                        <Label Grid.Row="0" Grid.Column="1"
+                                               Text="{Binding CustomerName}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource Primary}"/>
+
+                                        <!-- Date Range -->
+                                        <Label Grid.Row="1" Grid.Column="1"
+                                               FontSize="13"
+                                               TextColor="Gray">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding StartDate, StringFormat='{0:dd/MM/yyyy}'}"/>
+                                                    <Span Text=" - "/>
+                                                    <Span Text="{Binding EndDate, StringFormat='{0:dd/MM/yyyy}'}"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+                                        <!-- Details -->
+                                        <Label Grid.Row="2" Grid.Column="1"
+                                               Text="{Binding DetailInfo}"
+                                               FontSize="12"
+                                               TextColor="Gray"/>
+
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </ScrollView>
+
+                <!-- Empty State -->
+                <VerticalStackLayout Grid.Row="1"
+                                   x:Name="EmptyStateLayout"
+                                   IsVisible="False"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"
+                                   Spacing="10">
+                    <Label Text="📅" FontSize="48" HorizontalOptions="Center"/>
+                    <Label Text="No reservations this month"
+                           FontSize="16"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+            </Grid>
+        </Frame>
+
+    </Grid>
+</ContentPage>

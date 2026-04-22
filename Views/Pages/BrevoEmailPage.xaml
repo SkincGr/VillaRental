@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VillaRentalApp.Views.Pages.BrevoEmailPage"
+             x:Name="this"
+             Title="📧 Brevo Email Manager"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,*">
+        
+        <!-- Header -->
+        <Frame Grid.Row="0"
+               BackgroundColor="{StaticResource Primary}"
+               Padding="20,30"
+               CornerRadius="0"
+               HasShadow="False">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="📧 Brevo Email Manager"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+                <Label Text="Custom templates &amp; bulk email with Brevo API"
+                       FontSize="14"
+                       TextColor="White"
+                       Opacity="0.9"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Main Content -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="15" Padding="15">
+
+                <!-- Tab Selector -->
+                <Frame BackgroundColor="White" Padding="5" CornerRadius="10" HasShadow="True">
+                    <Grid ColumnDefinitions="*,*,*">
+                        <Button Grid.Column="0"
+                                x:Name="SendEmailTab"
+                                Text="📤 Send Email"
+                                Clicked="OnSendEmailTabClicked"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White"
+                                CornerRadius="8"/>
+                        <Button Grid.Column="1"
+                                x:Name="TemplatesTab"
+                                Text="📝 Templates"
+                                Clicked="OnTemplatesTabClicked"
+                                BackgroundColor="#E0E0E0"
+                                TextColor="#424242"
+                                CornerRadius="8"/>
+                        <Button Grid.Column="2"
+                                x:Name="TypesTab"
+                                Text="🏷️ Types"
+                                Clicked="OnTypesTabClicked"
+                                BackgroundColor="#E0E0E0"
+                                TextColor="#424242"
+                                CornerRadius="8"/>
+                    </Grid>
+                </Frame>
+
+                <!-- Send Email Panel -->
+                <VerticalStackLayout x:Name="SendEmailPanel" Spacing="15">
+                    
+                    <!-- Customer Selection -->
+                    <Frame BackgroundColor="White" Padding="20" CornerRadius="12" HasShadow="True">
+                        <VerticalStackLayout Spacing="15">
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="👥 Select Customers"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}"
+                                       VerticalOptions="Center"/>
+                                <Label x:Name="SelectedCountLabel"
+                                       Text="(0 selected)"
+                                       FontSize="14"
+                                       TextColor="#666"
+                                       VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Spacing="10">
+                                <Button Text="✅ Select All"
+                                        Clicked="OnSelectAllClicked"
+                                        BackgroundColor="#4CAF50"
+                                        TextColor="White"
+                                        CornerRadius="6"
+                                        FontSize="13"/>
+                                <Button Text="❌ Deselect All"
+                                        Clicked="OnDeselectAllClicked"
+                                        BackgroundColor="#9E9E9E"
+                                        TextColor="White"
+                                        CornerRadius="6"
+                                        FontSize="13"/>
+                            </HorizontalStackLayout>
+
+                            <ScrollView MaximumHeightRequest="300">
+                                <CollectionView x:Name="CustomersCollectionView"
+                                                SelectionMode="None">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Frame Padding="10" Margin="0,0,0,5" CornerRadius="8" BackgroundColor="#F9F9F9">
+                                                <HorizontalStackLayout Spacing="10">
+                                                    <CheckBox IsChecked="{Binding IsSelected}"
+                                                              Color="{StaticResource Primary}"
+                                                              CheckedChanged="OnCustomerSelectionChanged"/>
+                                                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                                        <Label Text="{Binding Customer.Name}"
+                                                               FontSize="15"
+                                                               FontAttributes="Bold"
+                                                               TextColor="#212121"/>
+                                                        <Label Text="{Binding Customer.Email}"
+                                                               FontSize="12"
+                                                               TextColor="#666"/>
+                                                    </VerticalStackLayout>
+                                                </HorizontalStackLayout>
+                                            </Frame>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </ScrollView>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Email Type & Template Selection -->
+                    <Frame BackgroundColor="White" Padding="20" CornerRadius="12" HasShadow="True">
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="🏷️ Email Type"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}"/>
+                            <Picker x:Name="EmailTypePicker"
+                                    ItemDisplayBinding="{Binding Name}"
+                                    SelectedIndexChanged="OnEmailTypeChanged"
+                                    BackgroundColor="#F5F5F5"/>
+
+                            <Label Text="📝 Template"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}"/>
+                            <Picker x:Name="TemplatePicker"
+                                    ItemDisplayBinding="{Binding Name}"
+                                    SelectedIndexChanged="OnTemplateChanged"
+                                    BackgroundColor="#F5F5F5"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Email Preview -->
+                    <Frame BackgroundColor="White" Padding="20" CornerRadius="12" HasShadow="True">
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="✉️ Email Preview"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}"/>
+
+                            <Label Text="Subject:"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#424242"/>
+                            <Label x:Name="SubjectPreview"
+                                   Text="(No template selected)"
+                                   FontSize="14"
+                                   TextColor="#666"
+                                   LineBreakMode="WordWrap"/>
+
+                            <Label Text="Body:"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#424242"
+                                   Margin="0,10,0,0"/>
+                            <Frame BackgroundColor="#F9F9F9" Padding="15" CornerRadius="8">
+                                <Label x:Name="BodyPreview"
+                                       Text="(No template selected)"
+                                       FontSize="13"
+                                       TextColor="#666"
+                                       LineBreakMode="WordWrap"/>
+                            </Frame>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Send Button -->
+                    <Button Text="📤 Send Emails"
+                            Clicked="OnSendEmailsClicked"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            HeightRequest="55"
+                            CornerRadius="10"/>
+
+                </VerticalStackLayout>
+
+                <!-- Templates Panel -->
+                <VerticalStackLayout x:Name="TemplatesPanel" Spacing="15" IsVisible="False">
+                    
+                    <Button Text="+ New Template"
+                            Clicked="OnNewTemplateClicked"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            CornerRadius="10"/>
+
+                    <CollectionView x:Name="TemplatesCollectionView"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Padding="15" Margin="0,0,0,10" CornerRadius="12" BackgroundColor="White" HasShadow="True">
+                                    <VerticalStackLayout Spacing="10">
+                                        <Label Text="{Binding Name}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource Primary}"/>
+                                        <Label Text="{Binding Subject}"
+                                               FontSize="14"
+                                               TextColor="#666"/>
+                                        <HorizontalStackLayout Spacing="10">
+                                            <Button Text="✏️ Edit"
+                                                    Clicked="OnEditTemplateClicked"
+                                                    CommandParameter="{Binding}"
+                                                    BackgroundColor="#FF6F00"
+                                                    TextColor="White"
+                                                    CornerRadius="6"
+                                                    FontSize="13"
+                                                    Padding="15,8"/>
+                                            <Button Text="🗑️ Delete"
+                                                    Clicked="OnDeleteTemplateClicked"
+                                                    CommandParameter="{Binding}"
+                                                    BackgroundColor="#F44336"
+                                                    TextColor="White"
+                                                    CornerRadius="6"
+                                                    FontSize="13"
+                                                    Padding="15,8"/>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </VerticalStackLayout>
+
+                <!-- Types Panel -->
+                <VerticalStackLayout x:Name="TypesPanel" Spacing="15" IsVisible="False">
+                    
+                    <Button Text="+ New Email Type"
+                            Clicked="OnNewTypeClicked"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            CornerRadius="10"/>
+
+                    <CollectionView x:Name="TypesCollectionView"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Padding="15" Margin="0,0,0,10" CornerRadius="12" BackgroundColor="White" HasShadow="True">
+                                    <HorizontalStackLayout Spacing="15">
+                                        <Label Text="{Binding Icon}"
+                                               FontSize="32"
+                                               VerticalOptions="Center"/>
+                                        <VerticalStackLayout Spacing="5" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                                            <Label Text="{Binding Name}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{StaticResource Primary}"/>
+                                            <Label Text="{Binding Description}"
+                                                   FontSize="13"
+                                                   TextColor="#666"/>
+                                        </VerticalStackLayout>
+                                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                                            <Button Text="✏️"
+                                                    Clicked="OnEditTypeClicked"
+                                                    CommandParameter="{Binding}"
+                                                    BackgroundColor="#FF6F00"
+                                                    TextColor="White"
+                                                    CornerRadius="20"
+                                                    WidthRequest="40"
+                                                    HeightRequest="40"
+                                                    FontSize="16"
+                                                    Padding="0"/>
+                                            <Button Text="🗑️"
+                                                    Clicked="OnDeleteTypeClicked"
+                                                    CommandParameter="{Binding}"
+                                                    BackgroundColor="#F44336"
+                                                    TextColor="White"
+                                                    CornerRadius="20"
+                                                    WidthRequest="40"
+                                                    HeightRequest="40"
+                                                    FontSize="16"
+                                                    Padding="0"/>
+                                        </HorizontalStackLayout>
+                                    </HorizontalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </VerticalStackLayout>
+
+                <!-- Loading Indicator -->
+                <ActivityIndicator x:Name="LoadingIndicator"
+                                   IsRunning="False"
+                                   Color="{StaticResource Primary}"
+                                   HeightRequest="50"
+                                   Margin="0,20,0,0"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Template/Type Editor Overlay -->
+        <Grid Grid.RowSpan="2"
+              x:Name="EditorOverlay"
+              IsVisible="False"
+              BackgroundColor="#80000000"
+              Padding="20">
+            <Frame BackgroundColor="White"
+                   Padding="20"
+                   CornerRadius="12"
+                   HasShadow="True"
+                   MaximumWidthRequest="600"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center">
+                <ScrollView MaximumHeightRequest="500">
+                    <VerticalStackLayout x:Name="EditorContent" Spacing="15"/>
+                </ScrollView>
+            </Frame>
+        </Grid>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:VillaRentalApp.ViewModels"
+             xmlns:models="clr-namespace:VillaRentalApp.Models"
+             x:Class="VillaRentalApp.Views.Pages.ReservationDetailPage"
+             x:DataType="viewmodels:ReservationDetailViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Customer Search with Add Button -->
+            <VerticalStackLayout Spacing="4">
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="Πελάτης *" 
+                           FontAttributes="Bold" 
+                           FontSize="13"
+                           VerticalOptions="Center"/>
+                    <Button Text="+ Νέος Πελάτης"
+                            Command="{Binding AddCustomerCommand}"
+                            FontSize="11"
+                            Padding="8,4"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            CornerRadius="4"/>
+                </HorizontalStackLayout>
+                
+                <!-- SearchBar για Customer -->
+                <Frame Padding="0" CornerRadius="8" BorderColor="{StaticResource Primary}" HasShadow="False">
+                    <SearchBar Text="{Binding CustomerSearchText}"
+                               Placeholder="Αναζήτηση πελάτη..."
+                               SearchCommand="{Binding SearchCustomerCommand}"
+                               TextChanged="OnCustomerSearchTextChanged"/>
+                </Frame>
+                
+                <!-- Autocomplete Results -->
+                <Frame IsVisible="{Binding ShowCustomerSuggestions}"
+                       Padding="0"
+                       CornerRadius="8"
+                       BorderColor="{StaticResource Gray200}"
+                       HasShadow="True"
+                       Margin="0,-8,0,0">
+                    <CollectionView ItemsSource="{Binding CustomerSuggestions}"
+                                    SelectionMode="Single"
+                                    SelectedItem="{Binding SelectedCustomer}"
+                                    SelectionChanged="OnCustomerSelected"
+                                    MaximumHeightRequest="200">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Customer">
+                                <Frame Padding="12,8" 
+                                       BackgroundColor="Transparent"
+                                       BorderColor="Transparent">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnCustomerTapped" />
+                                    </Frame.GestureRecognizers>
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Name}" 
+                                               FontAttributes="Bold"/>
+                                        <Label Text="{Binding Phone}" 
+                                               FontSize="12"
+                                               TextColor="{StaticResource Gray500}"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Frame>
+                
+                <!-- Selected Customer Display -->
+                <Frame IsVisible="{Binding SelectedCustomer, Converter={StaticResource IsNotNullConverter}}"
+                       BackgroundColor="{StaticResource Primary}"
+                       Opacity="0.1"
+                       Padding="12,8"
+                       CornerRadius="8"
+                       BorderColor="{StaticResource Primary}">
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="✓" TextColor="{StaticResource Primary}" FontAttributes="Bold"/>
+                        <Label Text="{Binding SelectedCustomer.DisplayName}" 
+                               TextColor="{StaticResource Primary}"
+                               FontAttributes="Bold"/>
+                    </HorizontalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Platform Picker -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Πλατφόρμα *" FontAttributes="Bold" FontSize="13"/>
+                <Frame Padding="0" CornerRadius="8" BorderColor="{StaticResource Gray200}" HasShadow="False">
+                    <Picker ItemsSource="{Binding Platforms}"
+                            SelectedItem="{Binding SelectedPlatform}"
+                            ItemDisplayBinding="{Binding Name}"
+                            Title="Επιλέξτε πλατφόρμα"/>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Start Date -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Ημερομηνία Άφιξης *" FontAttributes="Bold" FontSize="13"/>
+                <Frame Padding="10,0" CornerRadius="8" BorderColor="{StaticResource Gray200}" HasShadow="False">
+                    <DatePicker Date="{Binding StartDate}"/>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- End Date -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Ημερομηνία Αναχώρησης *" FontAttributes="Bold" FontSize="13"/>
+                <Frame Padding="10,0" CornerRadius="8" BorderColor="{StaticResource Gray200}" HasShadow="False">
+                    <DatePicker Date="{Binding EndDate}"/>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Fee -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Κόστος (€) *" FontAttributes="Bold" FontSize="13"/>
+                <Frame Padding="10,0" CornerRadius="8" BorderColor="{StaticResource Gray200}" HasShadow="False">
+                    <Entry Text="{Binding Fee}"
+                           Placeholder="0.00"
+                           Keyboard="Numeric"/>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Number of Visitors -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Αριθμός Επισκεπτών *" FontAttributes="Bold" FontSize="13"/>
+                <Frame Padding="10,0" CornerRadius="8" BorderColor="{StaticResource Gray200}" HasShadow="False">
+                    <Entry Text="{Binding NumOfVisitors}"
+                           Placeholder="2"
+                           Keyboard="Numeric"/>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Notes -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Σημειώσεις" FontAttributes="Bold" FontSize="13"/>
+                <Frame Padding="10" CornerRadius="8" BorderColor="{StaticResource Gray200}" HasShadow="False">
+                    <Editor Text="{Binding Notes}"
+                            Placeholder="Προσθήκη σημειώσεων (προαιρετικό)"
+                            HeightRequest="100"
+                            AutoSize="TextChanges"/>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Action Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,20,0,0">
+                <Button Text="Ακύρωση"
+                        Command="{Binding CancelCommand}"
+                        BackgroundColor="{StaticResource Gray300}"
+                        TextColor="{StaticResource Gray900}"/>
+                <Button Grid.Column="1"
+                        Text="Αποθήκευση"
+                        Command="{Binding SaveCommand}"/>
+            </Grid>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                             IsVisible="{Binding IsBusy}"
+                             Color="{StaticResource Primary}"
+                             Margin="0,20,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
